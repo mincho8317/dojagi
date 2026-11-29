@@ -38,11 +38,11 @@ button{font-family:inherit;cursor:pointer}
     <a href="Main.dc.html" aria-label="공방으로 돌아가기" style="flex:0 0 46px;height:46px;box-sizing:border-box;border-radius:50%;background:#FFF4DE;border:3px solid #5B3A24;box-shadow:0 3px 0 #5B3A24;display:flex;align-items:center;justify-content:center;color:#5B3A24">
       <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"></path></svg>
     </a>
-    <div style="flex:1 1 auto;height:40px;display:flex;align-items:center;justify-content:center;background:#B9533A;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);font-family:'Jua',sans-serif;font-size:19px;color:#FFF4DE;text-shadow:0 2px 0 #7A2F1E">도감</div>
+    <div style="flex:1 1 auto;height:40px;display:flex;align-items:center;justify-content:center;background:none;clip-path:none;border:0;border-image:url(gfx/UI_TITLE_RIBBON.webp) 0 160 fill/0 50px stretch;padding:0 56px;box-sizing:border-box;font-family:'Jua',sans-serif;font-size:19px;color:#FFF4DE;text-shadow:0 2px 0 #7A2F1E">도감</div>
     <span style="flex:0 0 46px"></span>
   </div>
 
-  <div style="position:relative;box-sizing:border-box;padding:7px 12px;border-radius:14px;background:rgba(43,26,15,.88);border:3px solid #3E2616;display:flex;flex-direction:column;gap:4px">
+  <div style="position:relative;box-sizing:border-box;padding:9px 14px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_HEADER_BOARD.webp) 22 fill/8px stretch;display:flex;flex-direction:column;gap:4px">
     <div style="display:flex;align-items:center;gap:8px">
       <span style="flex:0 0 auto;font-family:'Jua',sans-serif;font-size:14px;color:#FFE7A8">수집</span>
       <div style="flex:1 1 auto;height:12px;box-sizing:border-box;border:2px solid #1E120A;border-radius:7px;background:#1E120A;overflow:hidden"><div style="{{total.bar}}"></div></div>
@@ -59,7 +59,7 @@ button{font-family:inherit;cursor:pointer}
     </sc-for>
   </div>
 
-  <div data-cxbody="1" style="position:relative;flex:1 1 auto;min-height:0;box-sizing:border-box;padding:12px;background:#FFF4DE;border:4px solid #5B3A24;border-radius:20px;box-shadow:inset 0 0 0 3px #F0D9AE,0 5px 0 rgba(43,26,15,.45);overflow-y:auto">
+  <div data-cxbody="1" style="position:relative;flex:1 1 auto;min-height:0;box-sizing:border-box;padding:6px 4px;border:17px solid transparent;border-image:url(gfx/UI_PANEL.webp) 50 fill/17px stretch;background:none;filter:drop-shadow(0 4px 0 rgba(43,26,15,.35));overflow-y:auto">
 
     <sc-if value="{{isNpc}}" hint-placeholder-val="{{false}}">
       <div style="display:flex;flex-direction:column;gap:10px">
@@ -291,7 +291,7 @@ class Component extends DCLogic {
         name: p.name, grade: p.grade, where: WHERE[p.where] || '',
         path: sh.p, rimY: sh.y, rimX: sh.x, fill: gl.c,
         badge: 'padding:0 8px;border-radius:7px;font-family:Jua,sans-serif;font-size:11px;color:#FFFDF5;background:' + (GRADE[p.grade] || '#8A7A63'),
-        card: 'cursor:pointer;box-sizing:border-box;padding:8px 4px;border-radius:14px;background:#F3E3C4;border:3px solid ' + (p.grade === '명작' ? '#C9962E' : '#8A6440') + ';display:flex;flex-direction:column;align-items:center;gap:3px;min-height:150px'
+        card: 'cursor:pointer;box-sizing:border-box;padding:10px 6px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_SLOT.webp) 26 fill/9px stretch;' + (p.grade === '명작' ? 'filter:drop-shadow(0 0 3px #E3B23C);' : '') + 'display:flex;flex-direction:column;align-items:center;gap:3px;min-height:150px'
       };
       seen[key] = item;
       works.push(item);
@@ -299,7 +299,7 @@ class Component extends DCLogic {
     var worksFound = works.length;
     var WORK_SLOTS = 15;
     while (works.length < WORK_SLOTS) {
-      works.push({ known: false, unknown: true, role: 'presentation', tab: '-1', aria: '아직 못 만든 작품', tap: function () {}, card: 'box-sizing:border-box;padding:8px 4px;border-radius:14px;background:#EADBC0;border:3px dashed #A8987C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px' });
+      works.push({ known: false, unknown: true, role: 'presentation', tab: '-1', aria: '아직 못 만든 작품', tap: function () {}, card: 'box-sizing:border-box;padding:10px 6px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD_LOCK.webp) 34 fill/11px round;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px' });
     }
 
     var gf = g.glazesFound || {};
@@ -311,7 +311,7 @@ class Component extends DCLogic {
         desc: found ? z.d : '힌트: ' + z.d,
         mark: found ? '' : '?',
         state: found ? '발견' : '미발견',
-        row: 'box-sizing:border-box;padding:9px 10px;border-radius:14px;display:flex;align-items:center;gap:10px;' + (found ? 'background:#F3E3C4;border:3px solid #8A6440;' : 'background:#EADBC0;border:3px dashed #A8987C;'),
+        row: 'box-sizing:border-box;padding:12px 14px;display:flex;align-items:center;gap:10px;' + (found ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD.webp) 28 fill/10px stretch;filter:drop-shadow(0 3px 0 rgba(43,26,15,.3));' : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD_LOCK.webp) 34 fill/11px round;'),
         swatch: 'flex:0 0 40px;height:40px;box-sizing:border-box;border-radius:50%;border:3px solid #3E2616;display:flex;align-items:center;justify-content:center;font-family:Jua,sans-serif;font-size:16px;color:#5B3A24;background:' + (found ? z.c : '#D8C6A6'),
         tag: 'padding:2px 9px;border-radius:8px;font-family:Jua,sans-serif;font-size:12px;' + (found ? 'background:#3B7A32;color:#FFFDF5' : 'background:#CFC5B4;color:#5E5547')
       };
@@ -329,7 +329,7 @@ class Component extends DCLogic {
         fill: found ? '#D9B99A' : '#D8C6A6',
         stroke: found ? '#5B3A24' : '#A8987C',
         dash: found ? '0' : '4 4',
-        card: 'box-sizing:border-box;padding:8px 4px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:3px;' + (found ? 'background:#F3E3C4;border:3px solid #8A6440;' : 'background:#EADBC0;border:3px dashed #A8987C;')
+        card: 'box-sizing:border-box;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;' + (found ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD.webp) 28 fill/10px stretch;filter:drop-shadow(0 3px 0 rgba(43,26,15,.3));' : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD_LOCK.webp) 34 fill/11px round;')
       };
     });
     var shapesFound = shapes.filter(function (x) { return x.desc === '발견'; }).length;
@@ -342,7 +342,7 @@ class Component extends DCLogic {
       var on = d.id === self.state.tab;
       return {
         label: d.label, on: on,
-        style: 'all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:9px 0 7px;border:3px solid #5B3A24;border-radius:14px 14px 6px 6px;font-family:Jua,sans-serif;font-size:14px;' + (on ? 'background:#FFF4DE;box-shadow:0 3px 0 #3E2616;color:#5B3A24;' : 'background:#C9B08C;color:#4A2E1A;'),
+        style: 'all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:10px 0 8px;font-family:Jua,sans-serif;font-size:14px;' + (on ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_TAB_ON.webp) 30 30 4 30 fill/10px 10px 1px 10px stretch;color:#5B3A24;' : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_TAB_OFF.webp) 30 30 4 30 fill/10px 10px 1px 10px stretch;color:#4A2E1A;'),
         pick: function () { self.setState({ tab: d.id }); setTimeout(function () { var b = document.querySelector('[data-cxbody]'); if (b) { b.scrollTop = 0; } }, 0); /* 탭을 바꾸면 맨 위부터 */ }
       };
     });
@@ -354,7 +354,7 @@ class Component extends DCLogic {
       goalSecs: (function () {
         var QG = self.qlib(), G0 = QG.goals ? QG.goals(g) : { final: [], now: [], fac: [] };
         var mk = function (x) { return { ic: x.ic, img: x.img || '', noImg: !x.img, t: x.t, sub: x.sub, prog: x.prog, hint: x.hint || '', hintOn: !!x.hint,
-          card: 'all:unset;cursor:pointer;box-sizing:border-box;width:100%;padding:9px 11px;border-radius:14px;display:flex;flex-direction:column;gap:4px;background:' + (x.done ? '#E9F2DC' : (x.locked ? '#EADBC0' : '#F3E3C4')) + ';border:3px ' + (x.locked ? 'dashed #A8987C' : 'solid ' + (x.done ? '#4F7A3A' : (x.warn ? '#C9962E' : '#8A6440'))) + (x.warn ? ';box-shadow:0 0 0 2px rgba(227,178,60,.5)' : ''),
+          card: 'all:unset;cursor:pointer;box-sizing:border-box;width:100%;padding:13px 15px;display:flex;flex-direction:column;gap:4px;' + (x.locked ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD_LOCK.webp) 34 fill/11px round;' : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD.webp) 28 fill/10px stretch;filter:drop-shadow(0 3px 0 rgba(43,26,15,.3));') + (x.done ? 'filter:drop-shadow(0 0 2px #6FA35A) drop-shadow(0 3px 0 rgba(43,26,15,.3));' : (x.warn ? 'filter:drop-shadow(0 0 3px #E3B23C) drop-shadow(0 3px 0 rgba(43,26,15,.3));' : '')),
           bar: 'width:' + Math.round(Math.max(0, Math.min(1, x.pct || 0)) * 100) + '%;height:100%;border-radius:4px;background:' + (x.done ? '#4F7A3A' : '#E3B23C'),
           progSt: 'flex:0 0 auto;padding:1px 8px;border-radius:8px;font-family:Jua,sans-serif;font-size:11.5px;' + (x.done ? 'background:#3B7A32;color:#FFFDF5' : 'background:#5B3A24;color:#FFE7A8'),
           tap: function () { var gt = x.go || {}; if (gt.href) { if (window.__potGo) { window.__potGo(gt.href); } else { location.href = gt.href; } return; } try { sessionStorage.setItem('potPick', JSON.stringify({ panel: gt.panel || 0 })); } catch (e) {} if (window.__potGo) { window.__potGo('Main.dc.html'); } else { location.href = 'Main.dc.html'; } } }; };
@@ -368,15 +368,15 @@ class Component extends DCLogic {
           if (!pr.met && !pr.done) { return null; }
           var fc = (window.PotteryShared.CHARIMG || {})[P.res || ((QLn.NPC || {})[id] || {}).res] || (['min', 'yoon', 'cha', 'jeong', 'jang', 'dudu', 'bulmok', 'kids'].indexOf(id) >= 0 ? { face: 'char/f_' + id + '.webp' } : null); return { name: P.name, role: P.role, call: P.call, ic: IC[id] || '🙂', face: fc ? fc.face : '', noFace: !fc, prog: pr.end ? '이야기 완료' : '의뢰 ' + pr.done + '/' + pr.total,
             av: 'flex:0 0 40px;height:40px;overflow:hidden;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:' + (P.dok ? '#DCE8EE' : '#F8E3CC') + ';border:2.5px solid #5B3A24',
-            card: 'box-sizing:border-box;padding:10px 12px;border-radius:16px;display:flex;flex-direction:column;gap:6px;background:' + (P.dok ? '#EEF3F2' : '#F3E3C4') + ';border:3px solid ' + (pr.end ? '#C9962E' : '#8A6440'),
+            card: 'box-sizing:border-box;padding:14px 15px;display:flex;flex-direction:column;gap:6px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD.webp) 28 fill/10px stretch;filter:drop-shadow(0 3px 0 rgba(43,26,15,.3));' + (pr.end ? 'filter:drop-shadow(0 0 3px #E3B23C) drop-shadow(0 3px 0 rgba(43,26,15,.3));' : ''),
             rows: P.rows.map(function (r) { var open = r[0] === 'end' ? pr.end : pr.done >= r[0]; return { k: r[1], v: open ? String(r[2]).split('{이름}').join(PN) : '??? · 의뢰를 더 들어주면 알 수 있어요', vs: 'flex:1 1 auto;font-size:12.5px;line-height:1.5;word-break:keep-all;color:' + (open ? '#2B1A0F' : '#6A5D4A') }; }) };
         }).filter(Boolean);
       })(),
       scenes: (function () {
         var Sh = window.PotteryShared, seen = g.scenes || {};
         var all = (Sh && Sh.storyScenes ? Sh.storyScenes() : []), seenL = all.filter(function (sc) { return !!seen[sc.id]; }), nUn = all.length - seenL.length;
-        var rows = seenL.map(function (sc) { var on = true; return { title: on ? sc.title : '??? · 아직 보지 못한 장면', state: on ? '▶ 다시 보기' : '', style: 'all:unset;cursor:pointer;box-sizing:border-box;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-radius:14px;font-family:Jua,sans-serif;font-size:15px;' + (on ? 'background:#F3E3C4;border:3px solid #8A6440;color:#2B1A0F' : 'background:#EADBC0;border:3px dashed #A8987C;color:#7A6A52'), play: function () { if (on && Sh.storyPlay) { Sh.storyPlay(sc.id, null, { replay: true }); } } }; });
-        if (nUn > 0) { rows.push({ title: '아직 보지 못한 장면 ' + nUn + '개', state: '이야기를 진행하면 열려요', style: 'all:unset;cursor:default;box-sizing:border-box;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-radius:14px;font-family:Jua,sans-serif;font-size:15px;background:#EADBC0;border:3px dashed #A8987C;color:#7A6A52', play: function () {} }); }
+        var rows = seenL.map(function (sc) { var on = true; return { title: on ? sc.title : '??? · 아직 보지 못한 장면', state: on ? '▶ 다시 보기' : '', style: 'all:unset;cursor:pointer;box-sizing:border-box;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;font-family:Jua,sans-serif;font-size:15px;' + (on ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD.webp) 28 fill/10px stretch;filter:drop-shadow(0 3px 0 rgba(43,26,15,.3));color:#2B1A0F' : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD_LOCK.webp) 34 fill/11px round;color:#5E5040'), play: function () { if (on && Sh.storyPlay) { Sh.storyPlay(sc.id, null, { replay: true }); } } }; });
+        if (nUn > 0) { rows.push({ title: '아직 보지 못한 장면 ' + nUn + '개', state: '이야기를 진행하면 열려요', style: 'all:unset;cursor:default;box-sizing:border-box;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;font-family:Jua,sans-serif;font-size:15px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD_LOCK.webp) 34 fill/11px round;color:#5E5040', play: function () {} }); }
         return rows;
       })(),
       isWorks: this.state.tab === 'works',

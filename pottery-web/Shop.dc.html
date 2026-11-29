@@ -37,7 +37,7 @@ button{font-family:inherit;cursor:pointer}
   <div style="position:absolute;left:12px;right:12px;top:12px;bottom:100px;display:flex;flex-direction:column;gap:10px">
 
     <div style="display:flex;align-items:center;gap:10px">
-      <div style="flex:1 1 auto;height:42px;display:flex;align-items:center;justify-content:center;background:#B9533A;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);font-family:'Jua',sans-serif;font-size:20px;color:#FFF4DE;text-shadow:0 2px 0 #7A2F1E">상점</div>
+      <div style="flex:1 1 auto;height:42px;display:flex;align-items:center;justify-content:center;background:none;clip-path:none;border:0;border-image:url(gfx/UI_TITLE_RIBBON.webp) 0 160 fill/0 52px stretch;padding:0 56px;box-sizing:border-box;font-family:'Jua',sans-serif;font-size:20px;color:#FFF4DE;text-shadow:0 2px 0 #7A2F1E">상점</div>
     </div>
 
     <div role="tablist" aria-label="상점 분류" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 10px">
@@ -64,8 +64,8 @@ button{font-family:inherit;cursor:pointer}
 
     <sc-if value="{{isDeco}}" hint-placeholder-val="{{false}}">
       <sc-if value="{{decoOff}}" hint-placeholder-val="{{true}}">
-        <div style="box-sizing:border-box;padding:16px 14px;background:#FFF4DE;border:3px solid #5B3A24;border-radius:18px;box-shadow:0 4px 0 rgba(43,26,15,.4);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
-          <img src="gfx/BANNER_REMODEL.webp" alt="" aria-hidden="true" style="width:calc(100% + 28px);margin:-16px -14px 0;border-radius:15px 15px 0 0;display:block">
+        <div style="box-sizing:border-box;padding:16px 16px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD.webp) 28 fill/10px stretch;filter:drop-shadow(0 3px 0 rgba(43,26,15,.3));display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+          <img src="gfx/BANNER_REMODEL.webp" alt="" aria-hidden="true" style="width:calc(100% + 12px);margin:-10px -6px 0;border-radius:4px;display:block">
           <span style="font-family:'Jua',sans-serif;font-size:19px;color:#2B1A0F">공방 리모델링</span>
           <span style="font-size:12.5px;line-height:1.5;color:#7A5434">할머니 공방을 새로 단장해요.<br>물레 · 성형대 · 시유대 · 벽지 · 탁자 · 선반이 한 번에 바뀌고,<br>그 뒤로 꾸미기 아이템을 하나씩 살 수 있어요.</span>
           <div role="progressbar" aria-label="리모델링 비용 모으기" aria-valuenow="{{rmPctN}}" aria-valuemin="0" aria-valuemax="100" style="width:100%;height:14px;box-sizing:border-box;border-radius:8px;background:#E6D6B8;border:2px solid #8A6440;overflow:hidden"><div style="{{rmBar}}"></div></div>
@@ -76,7 +76,7 @@ button{font-family:inherit;cursor:pointer}
       <sc-if value="{{decoOn}}" hint-placeholder-val="{{false}}">
       <div style="flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding-bottom:6px">
         <sc-for list="{{decos}}" as="d" hint-placeholder-count="4">
-          <div style="box-sizing:border-box;padding:9px 10px;background:#FFF4DE;border:3px solid #5B3A24;border-radius:16px;box-shadow:0 4px 0 rgba(43,26,15,.4);display:flex;align-items:center;gap:10px">
+          <div style="box-sizing:border-box;padding:12px 14px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD.webp) 28 fill/10px stretch;filter:drop-shadow(0 3px 0 rgba(43,26,15,.3));display:flex;align-items:center;gap:10px">
             <span aria-hidden="true" style="{{d.sw}}"></span>
             <span style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-family:'Jua',sans-serif;font-size:15px;color:#2B1A0F">{{d.name}} <span style="font-size:11px;color:#8A6440">{{d.part}}</span><sc-if value="{{d.jdOn}}" hint-placeholder-val="{{false}}"> <span style="font-size:10.5px;padding:1px 6px;border-radius:8px;background:#DDF2EA;color:#1F6650;border:1px solid #4FB08F">💎 옥 전용</span></sc-if></span><span style="font-size:11px;color:#7A5434">{{d.desc}}</span></span>
             <button type="button" onClick="{{d.act}}" aria-label="{{d.name}} · {{d.label}}" style="{{d.btn}}">{{d.label}}</button>
@@ -89,15 +89,15 @@ button{font-family:inherit;cursor:pointer}
     <sc-if value="{{isMat}}" hint-placeholder-val="{{false}}">
       <div style="flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding-bottom:6px">
         <sc-for list="{{mats}}" as="m" hint-placeholder-count="5">
-          <div style="box-sizing:border-box;padding:9px 10px;background:#FFF4DE;border:3px solid #5B3A24;border-radius:16px;box-shadow:0 4px 0 rgba(43,26,15,.4);display:flex;align-items:center;gap:10px">
-            <span style="flex:0 0 52px;height:52px;box-sizing:border-box;border-radius:12px;background:#F3E3C4;border:2px solid #E2CBA2;display:flex;align-items:center;justify-content:center;padding:4px"><img dc-src="{{m.img}}" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:contain"></span>
+          <div style="box-sizing:border-box;padding:12px 14px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD.webp) 28 fill/10px stretch;filter:drop-shadow(0 3px 0 rgba(43,26,15,.3));display:flex;align-items:center;gap:10px">
+            <span style="flex:0 0 52px;height:52px;box-sizing:border-box;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_ICON_FRAME.webp) 18 fill/6px stretch;display:flex;align-items:center;justify-content:center;padding:7px"><img dc-src="{{m.img}}" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:contain"></span>
             <span style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px">
               <span style="font-family:'Jua',sans-serif;font-size:15px;color:#2B1A0F">{{m.name}} <span style="font-size:12px;color:#8A6440">보유 {{m.own}}</span></span>
               <span style="font-size:11px;color:#7A5434">{{m.desc}}</span>
             </span>
             <span style="flex:0 0 auto;display:flex;gap:5px">
-              <button type="button" onClick="{{m.buy}}" aria-label="{{m.name}} 1개 사기 · {{m.price}}" style="all:unset;cursor:pointer;box-sizing:border-box;width:64px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 4px;background:#3B7A32;border:3px solid #2F6328;box-shadow:0 3px 0 #2F6328;border-radius:12px;font-family:'Jua',sans-serif;color:#FFFDF5;text-shadow:0 2px 0 #2F6328"><span style="font-size:11px;opacity:.85">1개</span><span style="font-size:14px">{{m.price}}</span></button>
-              <sc-if value="{{m.buy5On}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{m.buy5}}" aria-label="{{m.name}} 5개 사기 · {{m.price5}}" style="all:unset;cursor:pointer;box-sizing:border-box;width:70px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 4px;background:#2F6328;border:3px solid #234A1E;box-shadow:0 3px 0 #234A1E;border-radius:12px;font-family:'Jua',sans-serif;color:#FFFDF5;text-shadow:0 2px 0 #1B3A17"><span style="font-size:11px;opacity:.85">5개</span><span style="font-size:14px">{{m.price5}}</span></button></sc-if>
+              <button type="button" onClick="{{m.buy}}" aria-label="{{m.name}} 1개 사기 · {{m.price}}" style="all:unset;cursor:pointer;box-sizing:border-box;width:64px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 5px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_GREEN.webp) 44 60 fill/14px 20px stretch;color:#FFFDF5;text-shadow:0 2px 0 #234A1E;font-family:'Jua',sans-serif"><span style="font-size:11px;opacity:.85">1개</span><span style="font-size:14px">{{m.price}}</span></button>
+              <sc-if value="{{m.buy5On}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{m.buy5}}" aria-label="{{m.name}} 5개 사기 · {{m.price5}}" style="all:unset;cursor:pointer;box-sizing:border-box;width:70px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 5px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_GREEN_DARK.webp) 44 60 fill/14px 20px stretch;color:#FFFDF5;text-shadow:0 2px 0 #1B3A17;font-family:'Jua',sans-serif"><span style="font-size:11px;opacity:.85">5개</span><span style="font-size:14px">{{m.price5}}</span></button></sc-if>
             </span>
           </div>
         </sc-for>
@@ -222,7 +222,7 @@ class Component extends DCLogic {
       var on = d.id === s.tab;
       return {
         label: d.label, on: on,
-        style: 'all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:9px 0 7px;border:3px solid #5B3A24;border-radius:14px 14px 6px 6px;font-family:Jua,sans-serif;font-size:15px;' + (on ? 'background:#FFF4DE;box-shadow:0 3px 0 #3E2616;color:#5B3A24;' : 'background:#C9B08C;color:#4A2E1A;'),
+        style: 'all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:10px 0 8px;font-family:Jua,sans-serif;font-size:15px;' + (on ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_TAB_ON.webp) 30 30 4 30 fill/10px 10px 1px 10px stretch;color:#5B3A24;' : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_TAB_OFF.webp) 30 30 4 30 fill/10px 10px 1px 10px stretch;color:#4A2E1A;opacity:.92;'),
         pick: function () { try { sessionStorage.setItem('dj_shopTab', d.id); } catch (e) {} self.setState({ tab: d.id }); }
       };
     });
@@ -262,8 +262,8 @@ class Component extends DCLogic {
       var own = !!FAC[d.id], pr = d.price ? d.price.toLocaleString() + 'G' : '무료';
       return { name: d.name, desc: d.desc, img: d.img, imgOn: !!d.img, slabOn: !!d.slab,
         label: own ? '설치됨' : pr + ' · 설치', aria: d.name + ' · ' + (own ? '설치됨' : pr),
-        card: 'position:relative;box-sizing:border-box;padding:10px;background:#FFF4DE;border:4px solid #5B3A24;border-radius:18px;box-shadow:' + (own ? '0 5px 0 rgba(43,26,15,.45)' : '0 0 0 3px #E3B23C,0 5px 0 rgba(43,26,15,.45)') + ';display:flex;flex-direction:column;align-items:center;gap:6px',
-        btn: BTN + (own ? 'background:#CFC5B4;border:3px solid #8E8473;color:#453D33' : 'background:#3B7A32;border:3px solid #2F6328;box-shadow:0 3px 0 #2F6328;color:#FFFDF5'),
+        card: 'position:relative;box-sizing:border-box;padding:16px 14px 14px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD.webp) 28 fill/10px stretch;filter:drop-shadow(0 3px 0 rgba(43,26,15,.3));' + (own ? '' : 'filter:drop-shadow(0 0 3px #E3B23C) drop-shadow(0 3px 0 rgba(43,26,15,.3));') + 'display:flex;flex-direction:column;align-items:center;gap:6px',
+        btn: BTN + 'min-height:42px;' + (own ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_OFF.webp) 44 60 fill/14px 20px stretch;color:#5B4E40;text-shadow:none;' : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_GREEN.webp) 44 60 fill/14px 20px stretch;color:#FFFDF5;text-shadow:0 2px 0 #234A1E;'),
         buy: function () {
           if (own) { self.say('공방에 설치되어 있어요'); return; }
           var f2 = {}; for (var k in FAC) { f2[k] = FAC[k]; } f2[d.id] = true;
@@ -276,15 +276,15 @@ class Component extends DCLogic {
     var RSET = { wall: 'hanji', shelf: 'pine', kiln: 'white', tub: 'blue', wheel: 'birch', desk: 'walnut', slab: 'birch', paint: 'birch' }; /* 리모델링하면 한 번에 바뀌는 묶음 */
     var rmV = { rmProg: Math.min(gd0, RMC).toLocaleString() + ' / ' + RMC.toLocaleString() + 'G', rmPctN: Math.round(Math.min(1, gd0 / RMC) * 100), rmBar: 'height:100%;width:' + (Math.min(1, gd0 / RMC) * 100).toFixed(1) + '%;background:linear-gradient(90deg,#E3B23C,#F3D27A)', rmPrice: RMC.toLocaleString() + 'G',
       rmLabel: rmOk ? RMC.toLocaleString() + 'G · 리모델링하기' : (RMC - gd0).toLocaleString() + 'G 더 모아요',
-      rmBtn: 'all:unset;cursor:pointer;box-sizing:border-box;width:100%;text-align:center;padding:10px 0;border-radius:14px;font-family:Jua,sans-serif;font-size:16px;' + (rmOk ? 'background:#3B7A32;color:#FFFDF5;border:3px solid #2F6328;box-shadow:0 3px 0 #2F6328' : 'background:#E6DCCB;color:#8E8473;border:3px solid #B9A88E'),
+      rmBtn: 'all:unset;cursor:pointer;box-sizing:border-box;width:100%;text-align:center;padding:10px 0;border-radius:14px;font-family:Jua,sans-serif;font-size:16px;' + 'min-height:44px;' + (rmOk ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_GREEN.webp) 44 60 fill/14px 20px stretch;color:#FFFDF5;text-shadow:0 2px 0 #234A1E;' : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_OFF.webp) 44 60 fill/14px 20px stretch;color:#5B4E40;text-shadow:none;'),
       rmBuy: function () { var G2 = self.loadG(); if (G2.remod) { return; } if ((G2.gold || 0) < RMC) { self.say('골드가 ' + (RMC - (G2.gold || 0)).toLocaleString() + 'G 모자라요'); return; }
         var S0 = G2.sDeco || { own: {}, use: {} }, own = {}, use = {}, k; for (k in (S0.own || {})) { own[k] = S0.own[k]; } for (k in (S0.use || {})) { use[k] = S0.use[k]; } for (k in RSET) { own[k + ':' + RSET[k]] = true; use[k] = RSET[k]; }
         if (self.spend(RMC, '🏠 공방 리모델링 완료! 공방이 새로 단장됐어요 · 이제 꾸미기 아이템을 살 수 있어요', { remod: true, sDeco: { own: own, use: use } })) { try { window.__sfx && window.__sfx('unlock'); window.PotteryShared.confetti && window.PotteryShared.confetti(); } catch (e) {} } } };
     if (DOn) { ['wall', 'wheel', 'desk', 'shelf', 'slab', 'paint', 'kiln', 'tub'].forEach(function (pt) { (DD[pt] || []).forEach(function (it) {
       var key = pt + ':' + it.id, has = it.id === 'base' || !!(SD.own || {})[key], using = ((SD.use || {})[pt] || 'base') === it.id;
-      decos.push({ part: PN[pt], name: it.n, desc: it.d, sw: 'flex:0 0 52px;height:52px;box-sizing:border-box;border-radius:12px;border:2px solid #8A6440;background:' + it.sw,
+      decos.push({ part: PN[pt], name: it.n, desc: it.d, sw: 'flex:0 0 52px;height:52px;box-sizing:border-box;border-radius:10px;border:5px solid transparent;background:' + it.sw + ' padding-box;border-image:url(gfx/UI_ICON_FRAME.webp) 18/6px stretch',
         label: using ? '사용 중' : (has ? '적용' : (it.jd ? '💎' + it.jd : it.p.toLocaleString() + 'G')), jdTag: it.jd ? '옥' : '', jdOn: !!it.jd,
-        btn: 'all:unset;cursor:pointer;box-sizing:border-box;flex:0 0 78px;text-align:center;padding:8px 0;border-radius:12px;font-family:Jua,sans-serif;font-size:14px;' + (using ? 'background:#E9F2DC;color:#2F5022;border:3px solid #4F7A3A' : (has ? 'background:#FFF4DE;color:#5B3A24;border:3px solid #5B3A24' : (it.jd ? 'background:#2F8A6E;color:#FFFDF5;border:3px solid #1F6650;box-shadow:0 3px 0 #1F6650' : 'background:#3B7A32;color:#FFFDF5;border:3px solid #2F6328;box-shadow:0 3px 0 #2F6328'))),
+        btn: 'all:unset;cursor:pointer;box-sizing:border-box;flex:0 0 78px;text-align:center;padding:8px 0;border-radius:12px;font-family:Jua,sans-serif;font-size:14px;' + 'min-height:40px;' + (using ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_OFF.webp) 44 60 fill/14px 20px stretch;color:#5B4E40;text-shadow:none;' : (has ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_GREEN_DARK.webp) 44 60 fill/14px 20px stretch;color:#FFFDF5;text-shadow:0 2px 0 #1B3A17;' : (it.jd ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_JADE.webp) 44 60 fill/14px 20px stretch;color:#FFFDF5;text-shadow:0 2px 0 #1F6650;' : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_GREEN.webp) 44 60 fill/14px 20px stretch;color:#FFFDF5;text-shadow:0 2px 0 #234A1E;'))),
         act: function () { var G2 = self.loadG(), S0 = G2.sDeco || { own: {}, use: {} }, own = {}, use = {}, k; for (k in (S0.own || {})) { own[k] = S0.own[k]; } for (k in (S0.use || {})) { use[k] = S0.use[k]; }
           if (using) { return; } if (has) { use[pt] = it.id; self.setG({ sDeco: { own: own, use: use } }); self.say(it.n + ' 적용'); return; }
           own[key] = true; use[pt] = it.id;
