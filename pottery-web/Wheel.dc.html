@@ -655,11 +655,11 @@ class Component extends DCLogic {
     } else {
       var d = -dy; this.touchedH = Date.now(); this.touched = this.touched || []; for (var tq = 0; tq < 12; tq++) { this.touched[tq] = Date.now(); }
       if (d > 0) {
-        H = Math.min(210, H + 0.28 * d * m);
+        H = Math.min(210, H + d); /* 손잡이가 손가락을 그대로 따라온다 */
         for (var j = 0; j < 12; j++) { r[j] = Math.max(14, r[j] * (1 - 0.0012 * d * m)); }
       } else {
         var a = -d;
-        H = Math.max(40, H - 0.28 * a * m);
+        H = Math.max(40, H - a);
         for (var k = 0; k < 12; k++) { r[k] = Math.min(125, r[k] * (1 + 0.001 * a * m)); }
       }
       grab = { mode: 'v', ci: 11, side: 'R', dir: d > 0.3 ? 'up' : (d < -0.3 ? 'down' : (s.grab ? s.grab.dir : '')) };
@@ -854,11 +854,11 @@ class Component extends DCLogic {
       } else {
         var ty = base - s.H;
         grab = {
-          y1: 0, h: 330, y: ty.toFixed(1), hx: (150 + wob).toFixed(1), op: 0.14,
+          y1: 0, h: 330, y: (ty - 28).toFixed(1), hx: (150 + wob).toFixed(1), op: 0.14,
           ax: (150 + wob).toFixed(1), ay: (ty - 18).toFixed(1),
           arrow: s.grab.dir === 'up' ? '▲' : (s.grab.dir === 'down' ? '▼' : ''),
           label: s.grab.dir === 'down' ? '전체를 누르는 중' : '전체를 끌어올리는 중',
-          ly: Math.max(14, ty - 38).toFixed(1)
+          ly: Math.max(14, ty - 60).toFixed(1)
         };
       }
     }
@@ -1113,7 +1113,7 @@ class Component extends DCLogic {
           }
           if (self.state.stage !== 'shape') { self.drag = null; return; }
           var thy = base - self.state.H - 28;
-          var tOn = Math.abs(p.x - 150) < 40 && Math.abs(p.y - thy) < 22;
+          var tOn = Math.abs(p.x - 150) < 44 && Math.abs(p.y + 26 - thy) < 24; /* 손잡이는 손가락 위치 그대로 판정 (toView 의 -26 보정 제외) */
           self.drag = { pid: pid(e), ax: 0, ay: 0, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, axis: tOn ? 'v' : '', sub: tOn ? 'rim' : '', k: p.k, el: el, py0: p.y };
           if (tOn) { self.setState({ grab: { mode: 'v', ci: 11, side: 'R', dir: '' } }); return; }
           var tu = Math.max(0, Math.min(1, (base - p.y) / self.state.H));
@@ -1134,7 +1134,7 @@ class Component extends DCLogic {
           return;
         }
         var hy = base - self.state.H - 28;
-        var onHandle = Math.abs(p.x - 150) < 40 && Math.abs(p.y - hy) < 22;
+        var onHandle = Math.abs(p.x - 150) < 44 && Math.abs(p.y + 26 - hy) < 24;
         self.drag = { pid: pid(e), ax: 0, ay: 0, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, axis: onHandle ? 'v' : '', sub: onHandle ? 'rim' : '', k: p.k, el: el, py0: p.y };
         if (onHandle) { self.setState({ grab: { mode: 'v', ci: 11, side: 'R', dir: '' } }); return; }
         var u = Math.max(0, Math.min(1, (base - p.y) / self.state.H));

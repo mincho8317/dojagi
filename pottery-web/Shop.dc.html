@@ -47,7 +47,7 @@ button{font-family:inherit;cursor:pointer}
     </div>
 
     <sc-if value="{{isFac}}" hint-placeholder-val="{{true}}">
-      <div style="flex:1 1 auto;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:236px;gap:12px;padding-bottom:4px">
+      <div style="flex:1 1 auto;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(236px,auto);align-content:start;gap:12px;padding-bottom:4px">
         <sc-for list="{{facs}}" as="f" hint-placeholder-count="2">
           <article style="{{f.card}}">
             <div style="width:96px;height:96px;display:flex;align-items:center;justify-content:center">
@@ -95,7 +95,10 @@ button{font-family:inherit;cursor:pointer}
               <span style="font-family:'Jua',sans-serif;font-size:15px;color:#2B1A0F">{{m.name}} <span style="font-size:12px;color:#8A6440">보유 {{m.own}}</span></span>
               <span style="font-size:11px;color:#7A5434">{{m.desc}}</span>
             </span>
-            <button type="button" onClick="{{m.buy}}" style="all:unset;cursor:pointer;box-sizing:border-box;flex:0 0 78px;text-align:center;padding:8px 0;background:#3B7A32;border:3px solid #2F6328;box-shadow:0 3px 0 #2F6328;border-radius:12px;font-family:'Jua',sans-serif;font-size:15px;color:#FFFDF5;text-shadow:0 2px 0 #2F6328">{{m.price}}</button>
+            <span style="flex:0 0 auto;display:flex;gap:5px">
+              <button type="button" onClick="{{m.buy}}" aria-label="{{m.name}} 1개 사기 · {{m.price}}" style="all:unset;cursor:pointer;box-sizing:border-box;width:64px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 4px;background:#3B7A32;border:3px solid #2F6328;box-shadow:0 3px 0 #2F6328;border-radius:12px;font-family:'Jua',sans-serif;color:#FFFDF5;text-shadow:0 2px 0 #2F6328"><span style="font-size:11px;opacity:.85">1개</span><span style="font-size:14px">{{m.price}}</span></button>
+              <sc-if value="{{m.buy5On}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{m.buy5}}" aria-label="{{m.name}} 5개 사기 · {{m.price5}}" style="all:unset;cursor:pointer;box-sizing:border-box;width:70px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 4px;background:#2F6328;border:3px solid #234A1E;box-shadow:0 3px 0 #234A1E;border-radius:12px;font-family:'Jua',sans-serif;color:#FFFDF5;text-shadow:0 2px 0 #1B3A17"><span style="font-size:11px;opacity:.85">5개</span><span style="font-size:14px">{{m.price5}}</span></button></sc-if>
+            </span>
           </div>
         </sc-for>
       </div>
@@ -141,7 +144,8 @@ button{font-family:inherit;cursor:pointer}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { tab: 'fac', toast: '', g: this.loadG() };
+    var lt = ''; try { lt = sessionStorage.getItem('dj_shopTab') || ''; } catch (e) {} /* 마지막으로 본 탭을 기억 · 처음엔 재료 */
+    this.state = { tab: lt || 'mat', toast: '', g: this.loadG() };
   }
   gdef() {
     return {
@@ -219,7 +223,7 @@ class Component extends DCLogic {
       return {
         label: d.label, on: on,
         style: 'all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:9px 0 7px;border:3px solid #5B3A24;border-radius:14px 14px 6px 6px;font-family:Jua,sans-serif;font-size:15px;' + (on ? 'background:#FFF4DE;box-shadow:0 3px 0 #3E2616;color:#5B3A24;' : 'background:#C9B08C;color:#4A2E1A;'),
-        pick: function () { self.setState({ tab: d.id }); }
+        pick: function () { try { sessionStorage.setItem('dj_shopTab', d.id); } catch (e) {} self.setState({ tab: d.id }); }
       };
     });
 
@@ -228,7 +232,7 @@ class Component extends DCLogic {
     var IMGG = { white: '_blob/08b6a79d3b9ff9d57c0ddc34391cee7a.png', celadon: '_blob/5b746d476ebf15d61c6cab2d76a6c4bf.png', black: '_blob/1ed3263af13291f7bd979b9e5439ca2b.png', jinsa: '_blob/6323d4e5875bf72d91119cf124d924a4.png' };
     var QLs = this.qlib(), matDefs = [];
     var UNq = function (k) { return !QLs.unl || QLs.unl(G, k); };
-    ['y', 'w', 'r', 'k'].filter(function (c) { return (c !== 'k' || UNq('black')) && (c !== 'r' || UNq('red')); }).forEach(function (c) { var k = 'c' + c + '1', d = QLs.clayOf(k); matDefs.push({ id: k, img: IMGC[c], res: 'CLAY', name: d.name, desc: '최소 ' + d.thin + 'mm · ' + d.note.split(' · ')[0], price: (QLs.MATPRICE ? QLs.MATPRICE.clay[c] : 30) }); });
+    ['y', 'w', 'r', 'k'].filter(function (c) { return (c !== 'k' || UNq('black')) && (c !== 'r' || UNq('red')); }).forEach(function (c) { var k = 'c' + c + '1', d = QLs.clayOf(k); matDefs.push({ id: k, img: IMGC[c], res: 'CLAY', name: d.name, desc: '벽 최소 ' + d.thin + 'mm · ' + d.note.split(' · ')[0], price: (QLs.MATPRICE ? QLs.MATPRICE.clay[c] : 30) }); });
     ['white', 'celadon', 'black', 'jinsa'].filter(function (z) { return (z !== 'black' || UNq('black')) && (z !== 'jinsa' || UNq('red')); }).forEach(function (z) { matDefs.push({ id: QLs.glazeMatKey(z), img: IMGG[z], res: 'GLZ', name: QLs.glazeMatName(z), desc: QLs.GNM[z] + ' 1회분', price: QLs.MATPRICE ? QLs.MATPRICE.glaze[z] : (z === 'jinsa' ? 500 : 30) }); });
     /* 흙(또는 유약 원료)이 하나도 없고 살 돈도 모자라면 무료 · 막혀서 못 하는 일이 없게 */
     var MM = G.mats || {}, cnt = function (re) { var n = 0; for (var k in MM) { if (re.test(k)) { n += MM[k] || 0; } } return n; };
@@ -236,15 +240,17 @@ class Component extends DCLogic {
     var mats = matDefs.map(function (m) {
       var free = (m.res === 'CLAY' ? noClay : noGlz) && (G.gold || 0) < m.price;
       return {
-        res: m.res, img: m.img, name: m.name, desc: free ? '지금은 무료 · ' + (m.res === 'CLAY' ? '흙이 다 떨어졌어요' : '유약 원료가 다 떨어졌어요') : m.desc, price: free ? '무료' : m.price.toLocaleString(),
+        res: m.res, img: m.img, name: m.name, desc: free ? '지금은 무료 · ' + (m.res === 'CLAY' ? '흙이 다 떨어졌어요' : '유약 원료가 다 떨어졌어요') : m.desc, price: free ? '무료' : m.price.toLocaleString() + 'G', price5: (m.price * 5).toLocaleString() + 'G', free: free, buy5On: !free,
         own: (G.mats || {})[m.id] || 0,
-        buy: function () {
-          var o = {}; for (var k in G.mats) { o[k] = G.mats[k]; }
-          o[m.id] = (o[m.id] || 0) + 1;
-          if (free) { self.setG({ mats: o }); self.say(m.name + '을(를) 무료로 받았어요 · 돈을 모으면 다시 사요'); return; }
-          self.spend(m.price, m.name + '을(를) 샀어요', { mats: o });
-        }
+        buy: function () { buyN(1); },
+        buy5: function () { buyN(5); }
       };
+      function buyN(n) { /* 1개 · 5개 묶음 */
+        var o = {}; for (var k in G.mats) { o[k] = G.mats[k]; }
+        if (free) { o[m.id] = (o[m.id] || 0) + 1; self.setG({ mats: o }); self.say(m.name + '을(를) 무료로 받았어요 · 돈을 모으면 다시 사요'); return; }
+        o[m.id] = (o[m.id] || 0) + n;
+        self.spend(m.price * n, m.name + ' ' + n + '개를 샀어요 · 보유 ' + o[m.id], { mats: o });
+      }
     });
 
     // 설비 : 판 성형대 · 붓 시유대 (기본 잠김 · 지금은 0G)
