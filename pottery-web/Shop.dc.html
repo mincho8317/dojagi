@@ -107,7 +107,7 @@ button{font-family:inherit;cursor:pointer}
   </div>
 
   <sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}">
-    <div role="status" style="position:absolute;left:36px;right:36px;top:380px;padding:12px 14px;border-radius:16px;background:rgba(43,26,15,.92);border:3px solid #FFE7A8;font-family:'Jua',sans-serif;font-size:14px;color:#FFF4DE;text-align:center">{{toast}}</div>
+    <div role="status" style="position:absolute;left:52px;right:52px;top:10px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:14px;background:rgba(43,26,15,.94);border:2px solid #FFE7A8;box-shadow:0 3px 0 rgba(43,26,15,.4);font-family:'Jua',sans-serif;font-size:13.5px;line-height:1.3;color:#FFF4DE;text-align:center;pointer-events:none;z-index:60">{{toast}}</div>
   </sc-if>
 
   <nav aria-label="주 메뉴" style="position:absolute;left:0;bottom:0;width:390px;height:92px;box-sizing:border-box;padding:0 4px 8px;background:#6B4429;border-top:4px solid #3E2616;box-shadow:inset 0 3px 0 #8A5A36;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;z-index:50">
@@ -201,7 +201,7 @@ class Component extends DCLogic {
     var self = this;
     clearTimeout(this.tt);
     this.setState({ toast: msg });
-    this.tt = setTimeout(function () { self.setState({ toast: '' }); }, 1800);
+    this.tt = setTimeout(function () { self.setState({ toast: '' }); }, 1400);
   }
   spend(cost, ok, extra) {
     var g = this.state.g;
