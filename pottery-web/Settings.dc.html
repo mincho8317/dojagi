@@ -318,10 +318,10 @@ class Component extends DCLogic {
         var o = {}; try { o = JSON.parse(localStorage.getItem('pottery-proto-v1') || '{}') || {}; } catch (e) {}
         if (o.tut === undefined) { self.setState({ qaArm: false }); self.say('공방을 한 번 연 뒤에 눌러 주세요'); return; }
         var Q = window.PotteryShared.qlib.call(self), k;
-        o.needIntro = 0; o.tut = 99; o.shopOpen = true; o.resUnl = true; o.goalIntro = 1; o.gd1 = 1; o.qaAll = 1; o.wEmpty = o.wEmpty !== false;
+        o.needIntro = 0; o.tut = 99; o.shopOpen = true; o.resUnl = true; o.evUnl = true; /* 벚꽃 축제 채집지 */ o.goalIntro = 1; o.gd1 = 1; o.qaAll = 1; o.wEmpty = o.wEmpty !== false;
         var qq = {}; for (k in (o.quests || {})) { qq[k] = o.quests[k]; } qq.min = true; qq.minDone = true; qq.minThanks = true; o.quests = qq;
         var un = {}; for (k in (o.unl || {})) { un[k] = o.unl[k]; } ['black', 'red', 'stamp', 'gather', 'research', 'event', 'contest'].forEach(function (x) { un[x] = true; }); o.unl = un;
-        var sc = {}; for (k in (o.scenes || {})) { sc[k] = o.scenes[k]; } ['prologue', 'after_min', 'open_shop', 'dok_intro', 'dok_meet', 'dok_valley', 'dok_bye', 'research_open', 'disp_m1', 'disp_m2', 'disp_m3', 'disp_full', 'ep1_end', 'event_open'].forEach(function (x) { sc[x] = sc[x] || 1; }); o.scenes = sc; o.scV2 = 1;
+        var sc = {}; for (k in (o.scenes || {})) { sc[k] = o.scenes[k]; } ['prologue', 'after_min', 'open_shop', 'dok_intro', 'dok_meet', 'dok_valley', 'dok_bye', 'research_open', 'disp_m1', 'disp_m2', 'disp_m3', 'disp_full', 'ep1_end', 'event_open', 'sakura_ask'].forEach(function (x) { sc[x] = sc[x] || 1; }); o.scenes = sc; o.scV2 = 1;
         var sf = {}; for (k in (o.shapesFound || {})) { sf[k] = o.shapesFound[k]; } for (k in (Q.SHP || {})) { sf[k] = true; } ['dish', 'cup', 'bowl', 'jar'].forEach(function (x) { sf[x] = true; }); o.shapesFound = sf;
         var gf = {}; for (k in (o.glazesFound || {})) { gf[k] = o.glazesFound[k]; } ['white', 'celadon', 'black', 'jinsa', 'sakura'].forEach(function (x) { gf[x] = true; }); o.glazesFound = gf;
         var fc = {}; for (k in (o.fac || {})) { fc[k] = o.fac[k]; } fc.slab = true; fc.paint = true; o.fac = fc;

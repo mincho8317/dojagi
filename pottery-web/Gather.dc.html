@@ -52,7 +52,7 @@ button[data-evlock="1"]{filter:grayscale(1);opacity:.55;pointer-events:none}div[
   <div data-ptwrap="1" style="position:absolute;left:0;top:56px;right:0;bottom:0;">
 
   <div style="position:absolute;left:12px;right:22px;top:10px;display:flex;align-items:center;gap:6px">
-    <div style="flex:1 1 auto;height:42px;display:flex;align-items:center;justify-content:center;background:#B9533A;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);font-family:'Jua',sans-serif;font-size:20px;color:#FFF4DE;text-shadow:0 2px 0 #7A2F1E">채집</div>
+    <div style="flex:1 1 auto;height:42px;display:flex;align-items:center;justify-content:center;background:none;clip-path:none;border:0;border-image:url(gfx/UI_TITLE_RIBBON.webp) 0 160 fill/0 52px stretch;padding:0 56px;box-sizing:border-box;font-family:'Jua',sans-serif;font-size:20px;color:#FFF4DE;text-shadow:0 2px 0 #7A2F1E">채집</div>
     <div aria-label="메밀묵 {{tix}}그릇" style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;padding:3px 9px;border-radius:12px;background:rgba(43,26,15,.85);border:2px solid #FFD66B;font-family:'Jua',sans-serif;color:#FFF4DE;line-height:1.1">
       <span style="font-size:15px;display:flex;align-items:center;gap:3px"><img src="ui/muk.webp" alt="" aria-hidden="true" style="width:20px;height:20px;vertical-align:-0px">{{tix}}/{{tixMax}}</span>
       <span style="font-size:10px;color:#FFE7A8">{{tixNext}}</span>
@@ -66,14 +66,15 @@ button[data-evlock="1"]{filter:grayscale(1);opacity:.55;pointer-events:none}div[
     </sc-if>
   </div>
 
-  <div role="tablist" aria-label="채집 메뉴" style="position:absolute;left:12px;right:12px;top:58px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+  <div role="tablist" aria-label="채집 메뉴" style="display:none;position:absolute;left:12px;right:12px;top:58px;grid-template-columns:1fr 1fr;gap:6px">
     <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="2">
       <button type="button" role="tab" aria-selected="{{tb.on}}" onClick="{{tb.pick}}" style="{{tb.style}}"><img dc-src="{{tb.ic}}" alt="" aria-hidden="true" style="width:24px;height:24px;object-fit:contain;vertical-align:-6px;margin-right:5px">{{tb.label}}</button>
     </sc-for>
   </div>
 
   <sc-if value="{{tabGather}}" hint-placeholder-val="{{true}}">
-    <div role="note" aria-label="오늘의 채집지" style="position:absolute;left:12px;right:12px;top:186px;display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:14px;background:{{siteBg}};border:2.5px solid #2B1A0F;box-shadow:0 3px 0 rgba(43,26,15,.35)">
+   <div data-gscroll="1" style="position:absolute;left:10px;right:10px;top:60px;bottom:98px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:2px 2px 8px;box-sizing:border-box">
+    <div role="note" aria-label="오늘의 채집지" style="order:2;flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:14px;background:{{siteBg}};border:2.5px solid #2B1A0F;box-shadow:0 3px 0 rgba(43,26,15,.35)">
       <img dc-src="{{siteIc}}" alt="" aria-hidden="true" style="flex:0 0 34px;width:34px;height:34px;object-fit:contain">
       <span style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column">
         <span style="font-family:'Jua',sans-serif;font-size:14px;color:#FFFDF5">도깨비 골짜기 · 오늘은 {{siteName}}</span>
@@ -81,7 +82,7 @@ button[data-evlock="1"]{filter:grayscale(1);opacity:.55;pointer-events:none}div[
       </span>
     </div>
 
-    <div aria-label="가진 흙·유약" style="position:absolute;left:12px;right:12px;top:100px;display:flex;flex-direction:column;gap:3px;padding:5px 6px;border-radius:14px;background:rgba(255,250,240,.93);border:2.5px solid #5B3A24;box-shadow:0 3px 0 rgba(43,26,15,.35)">
+    <div aria-label="가진 흙·유약" style="order:1;flex:0 0 auto;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD.webp) 28 fill/10px stretch;filter:drop-shadow(0 3px 0 rgba(43,26,15,.3));">
       <span style="font-size:10.5px;font-weight:700;color:#8A6440">가진 흙·유약 · 캐면 바로 공방에서 써요</span>
       <div style="display:flex;gap:3px">
         <sc-for list="{{invRawC}}" as="iv" hint-placeholder-count="4">
@@ -101,7 +102,7 @@ button[data-evlock="1"]{filter:grayscale(1);opacity:.55;pointer-events:none}div[
       </div>
     </div>
 
-    <div style="position:absolute;left:12px;right:12px;top:240px;display:flex;flex-direction:column;gap:14px">
+    <div style="order:3;flex:0 0 auto;display:flex;flex-direction:column;gap:10px">
       <sc-for list="{{modes}}" as="md" hint-placeholder-count="2">
         <div style="{{md.box}}">
           <div style="display:flex;align-items:center;gap:10px">
@@ -120,21 +121,22 @@ button[data-evlock="1"]{filter:grayscale(1);opacity:.55;pointer-events:none}div[
     </div>
 
     <sc-if value="{{evOn}}" hint-placeholder-val="{{true}}">
-      <div data-evlock="{{evLock}}" aria-label="축제 채집지" style="position:absolute;left:12px;right:12px;top:520px;box-sizing:border-box;padding:7px 9px 9px;border-radius:18px;background:linear-gradient(135deg,#FFE6EE,#F7C9D6);border:3px solid #B05876;box-shadow:0 4px 0 rgba(122,40,70,.45);display:flex;flex-direction:column;gap:6px">
+      <div data-evlock="{{evLock}}" aria-label="축제 채집지" style="order:4;flex:0 0 auto;box-sizing:border-box;padding:14px 15px 15px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_PANEL.webp) 50 fill/15px stretch;filter:drop-shadow(0 4px 0 rgba(43,26,15,.35));display:flex;flex-direction:column;gap:8px">
         <span style="font-family:'Jua',sans-serif;font-size:16px;color:#7A2846">🌸 축제 채집지 · 벚꽃 언덕</span>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
           <sc-for list="{{evModes}}" as="em" hint-placeholder-count="2">
-            <div style="box-sizing:border-box;padding:7px 8px;border-radius:14px;background:rgba(255,250,252,.95);border:2.5px solid #B05876;display:flex;flex-direction:column;gap:5px">
+            <div style="box-sizing:border-box;padding:10px 11px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD.webp) 28 fill/10px stretch;filter:drop-shadow(0 3px 0 rgba(43,26,15,.3));display:flex;flex-direction:column;gap:5px">
               <div style="display:flex;align-items:center;gap:6px">
                 <img dc-src="{{em.img}}" alt="" aria-hidden="true" style="flex:0 0 40px;width:40px;height:40px;object-fit:contain">
                 <span style="display:flex;flex-direction:column;min-width:0;line-height:1.2"><span style="font-family:'Jua',sans-serif;font-size:15px;color:#2B1A0F">{{em.name}}</span><span style="display:flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:#8A3A58"><img dc-src="{{em.get}}" alt="" aria-hidden="true" style="width:16px;height:16px;object-fit:contain">{{em.desc}}</span></span>
               </div>
-              <button type="button" onClick="{{em.start}}" style="{{em.btn}}">시작 · <img src="ui/flower_muk.webp" alt="" aria-hidden="true" style="width:18px;height:18px;vertical-align:-4px">1</button>
+              <button type="button" onClick="{{em.start}}" aria-label="축제 {{em.name}} 시작" style="{{em.btn}}"><span aria-hidden="true" style="{{em.bg}}"></span><span style="position:relative">시작 · <img src="ui/flower_muk.webp" alt="" aria-hidden="true" style="width:18px;height:18px;vertical-align:-4px">1</span></button>
             </div>
           </sc-for>
         </div>
       </div>
     </sc-if>
+   </div>
   </sc-if>
 
   <sc-if value="{{tabRefine}}" hint-placeholder-val="{{false}}">
@@ -228,7 +230,7 @@ button[data-evlock="1"]{filter:grayscale(1);opacity:.55;pointer-events:none}div[
   </sc-if>
 
   <sc-if value="{{playing}}" hint-placeholder-val="{{false}}">
-    <div role="dialog" aria-label="{{gameName}}" style="position:absolute;left:0;top:0;width:390px;height:752px;z-index:20;overflow:hidden;background:#2B1A0F">
+    <div role="dialog" aria-label="{{gameName}}" style="position:absolute;left:0;top:0;width:390px;height:696px;z-index:20;overflow:hidden;background:#2B1A0F">
       <div id="gframe" style="position:absolute;inset:0"></div>
       <sc-if value="{{ended}}" hint-placeholder-val="{{false}}">
         <div style="position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(26,15,8,.6)">
@@ -544,14 +546,14 @@ class Component extends DCLogic {
     var GNM = { ow: '백자유', oc: '청자유', ob: '흑유', oj: '진사유' };
     var inv = function (k) { var key = D[k].out ? D[k].out + '1' : k, nm = GNM[k] || D[k].name, n = mats[key] || 0; return { name: nm, img: D[k].img, n: n, aria: nm + ' ' + n + '개' }; };
     var can = T.tix > 0;
-    var btn = function (c, ok) { return 'all:unset;cursor:pointer;flex:0 0 auto;box-sizing:border-box;padding:9px 14px;border-radius:14px;font-family:Jua,sans-serif;font-size:16px;text-align:center;' + (ok ? 'background:' + c + ';border:3px solid #2B1A0F;box-shadow:0 4px 0 #2B1A0F;color:#FFFDF5' : 'background:#D8CBB4;border:3px solid #A89880;color:#7A6A55'); };
-    var box = 'box-sizing:border-box;padding:9px 12px;border-radius:18px;background:rgba(255,250,240,.96);border:3px solid #5B3A24;box-shadow:0 4px 0 rgba(43,26,15,.4);display:flex;flex-direction:column;gap:6px';
+    var btn = function (c, ok) { return 'all:unset;cursor:pointer;flex:0 0 auto;box-sizing:border-box;min-width:96px;min-height:42px;padding:9px 16px;font-family:Jua,sans-serif;font-size:16px;text-align:center;' + (ok ? (c === '#2E6B5F' ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_JADE.webp) 44 60 fill/14px 20px stretch;color:#FFFDF5;text-shadow:0 2px 0 #1F6650;' : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_GREEN.webp) 44 60 fill/14px 20px stretch;color:#FFFDF5;text-shadow:0 2px 0 #234A1E;') : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_OFF.webp) 44 60 fill/14px 20px stretch;color:#5B4E40;text-shadow:none;'); };
+    var box = 'box-sizing:border-box;padding:13px 15px;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD.webp) 28 fill/10px stretch;filter:drop-shadow(0 3px 0 rgba(43,26,15,.3));display:flex;flex-direction:column;gap:6px';
     var modes = [
       { id: 'dig', name: '흙 파기', img: '_blob/4cfc6dd980b06d7a69c3619abed1f676.png', desc: '공터를 누르거나 문지르면 흙이 한 겹씩 벗겨져요. 깊을수록 백토·흑토! 다 드러나야 캐져요.', rule: '2초 안에 연달아 캐면 콤보', best: (best.dig2 || 0) + '점', c: '#B9533A' },
       { id: 'rock', name: '돌 부수기', img: '_blob/2f48aeec8a3434b50b24b5e505a193ab.png', desc: '손가락으로 돌을 쓸고 지나가면 부서지며 유약 원석이 나와요. 반짝이는 황금 돌은 진사 2개!', rule: '큰 돌일수록 많이', best: (best.rock || 0) + '점', c: '#2E6B5F' }
     ].map(function (m) {
       var hot = S.mode === m.id;
-      return { name: m.name, img: m.img, desc: m.desc, rule: m.rule, best: m.best, start: function () { self.start(m.id); }, btn: btn(m.c, can || !!T.tut), btnText: T.tut ? '시작 · 무료' : '시작 · ', mukOn: !T.tut, box: box + (hot ? ';border-color:#E8B640;animation:gPulse 2s ease-in-out infinite' : ''),
+      return { name: m.name, img: m.img, desc: m.desc, rule: m.rule, best: m.best, start: function () { self.start(m.id); }, btn: btn(m.c, can || !!T.tut), btnText: T.tut ? '시작 · 무료' : '시작 · ', mukOn: !T.tut, box: box + (hot ? 'filter:drop-shadow(0 0 4px #E8B640) drop-shadow(0 3px 0 rgba(43,26,15,.3));' : ''),
         siteTag: hot ? 'padding:1px 7px;border-radius:8px;background:#E8B640;font-family:Jua,sans-serif;font-size:11px;color:#2B1A0F' : 'display:none', siteTagText: '✦ 오늘 보너스' };
     });
     var tab = 'gather';
@@ -564,17 +566,17 @@ class Component extends DCLogic {
     var refRow = function (rk) {
       var d = D[rk], raw = mats[rk] || 0, have = String(mats[d.out + '1'] || 0) + '개';
       return { name: d.name, img: d.img, raw: raw, have: '보유 ' + have, go: function () { self.refOpen(rk); }, btnT: raw >= 5 ? (raw >= 10 ? '모두 다듬기' : '다듬기') : raw + '/5',
-        btn: 'all:unset;cursor:pointer;flex:0 0 auto;box-sizing:border-box;min-width:64px;text-align:center;padding:8px 10px;border-radius:12px;font-family:Jua,sans-serif;font-size:15px;' + (raw >= 5 ? 'background:#B9533A;border:2.5px solid #2B1A0F;box-shadow:0 3px 0 #2B1A0F;color:#FFFDF5' : 'background:#D8CBB4;border:2.5px solid #A89880;color:#7A6A55') };
+        btn: 'all:unset;cursor:pointer;flex:0 0 auto;box-sizing:border-box;min-width:64px;text-align:center;padding:8px 10px;border-radius:12px;font-family:Jua,sans-serif;font-size:15px;' + (raw >= 5 ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_GREEN.webp) 44 60 fill/14px 20px stretch;color:#FFFDF5;text-shadow:0 2px 0 #234A1E;' : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_OFF.webp) 44 60 fill/14px 20px stretch;color:#5B4E40;text-shadow:none;') };
     };
-    var evBtn = 'all:unset;cursor:pointer;box-sizing:border-box;padding:7px 0;border-radius:12px;font-family:Jua,sans-serif;font-size:14px;text-align:center;' + (ET.tix > 0 ? 'background:#B04A68;border:2.5px solid #7A2846;box-shadow:0 3px 0 #7A2846;color:#FFFDF5' : 'background:#E9D5DB;border:2.5px solid #C9A2AE;color:#9A7A84');
+    var evBtn = 'all:unset;cursor:pointer;position:relative;box-sizing:border-box;min-height:40px;padding:8px 0;font-family:Jua,sans-serif;font-size:14px;text-align:center;' + (ET.tix > 0 ? 'color:#FFFDF5;text-shadow:0 2px 0 #7A2846;' : 'color:#5B4E40;'), evBg = 'position:absolute;inset:0;pointer-events:none;' + (ET.tix > 0 ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_GREEN.webp) 44 60 fill/14px 20px stretch;filter:hue-rotate(255deg) saturate(.9) brightness(1.12);' : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_OFF.webp) 44 60 fill/14px 20px stretch;'); /* 축제는 분홍 버튼 (초록 버튼 그림 색만 돌림) */
     var out = {
       tix: T.tix, tixMax: T.max, tixNext: T.tut ? '튜토리얼 · 무료' : (T.tix >= T.max ? '가득' : this.fmt(T.next) + ' 뒤 +1'),
-      evLock: ev && !g.evUnl ? '1' : '0', toastOn: !!s.toast, toast: s.toast,
+      evLock: ev && !(g.evUnl || (g.unl || {}).event) ? '1' : '0', toastOn: !!s.toast, toast: s.toast,
       evOn: ev, etix: ET.tix, etixMax: ET.max, etixNext: ET.tix >= ET.max ? '가득' : this.fmt(ET.next) + ' 뒤 +1', evPrice: 50,
       evAsk: function () { self.setState({ ask: true }); self.sfx('tap'); }, askOn: !!s.ask, jadeNow: this.jadeOf(g).toLocaleString(), askNo: function () { self.setState({ ask: false }); }, askYes: function () { self.setState({ ask: false }); self.buyEvTix(); },
       evModes: [
-        { name: '흙 파기', img: '_blob/4cfc6dd980b06d7a69c3619abed1f676.png', get: D.spring.img, desc: '봄빛 흙이 나와요', start: function () { self.start('dig', true); }, btn: evBtn },
-        { name: '돌 부수기', img: '_blob/2f48aeec8a3434b50b24b5e505a193ab.png', get: D.petal.img, desc: '벚꽃 재가 나와요', start: function () { self.start('rock', true); }, btn: evBtn }
+        { name: '흙 파기', img: '_blob/4cfc6dd980b06d7a69c3619abed1f676.png', get: D.spring.img, desc: '봄빛 흙이 나와요', start: function () { self.start('dig', true); }, btn: evBtn, bg: evBg },
+        { name: '돌 부수기', img: '_blob/2f48aeec8a3434b50b24b5e505a193ab.png', get: D.petal.img, desc: '벚꽃 재가 나와요', start: function () { self.start('rock', true); }, btn: evBtn, bg: evBg }
       ],
       tabs: tabs, tabGather: tab === 'gather', tabRefine: tab === 'refine',
       siteName: S.name, siteIc: S.ic, siteDesc: S.desc, siteBg: S.bg, modes: modes,
@@ -612,7 +614,7 @@ class Component extends DCLogic {
       out.refTitle = clay ? '손 토련 · ' + dd.name : '절구질 · ' + dd.name;
       out.refSub = (clay ? '초록 점에서 시작해 점선을 따라 끝까지 밀어요' : '바늘이 금색 칸에 왔을 때 절구를 톡!') + '\n' + Math.min(Rf.n, cnt + 1) + ' / ' + Rf.n + '번째 · 원료 ' + (5 * (Rf.batch || 1)) + '개 한 번에 · 5개당 1~3개';
       out.refImg = dd.img; out.refDown = function (e) { self.refDown(e); };
-      out.refBg = 'position:absolute;left:0;top:0;width:390px;height:752px;z-index:22;overflow:hidden;background:linear-gradient(rgba(30,18,10,.88) 0,rgba(30,18,10,.6) 165px,rgba(30,18,10,.12) 270px,rgba(30,18,10,.05) 100%),#3E2616 url(' + (clay ? '_blob/e41f40f93735cbd82c4bab97fd696e6c.webp' : '_blob/a4d6614eb4ba5f50ddfa30a0ea8a46c3.webp') + ') center top/cover no-repeat';
+      out.refBg = 'position:absolute;left:0;top:0;width:390px;height:696px;z-index:22;overflow:hidden;background:linear-gradient(rgba(30,18,10,.88) 0,rgba(30,18,10,.6) 165px,rgba(30,18,10,.12) 270px,rgba(30,18,10,.05) 100%),#3E2616 url(' + (clay ? '_blob/e41f40f93735cbd82c4bab97fd696e6c.webp' : '_blob/a4d6614eb4ba5f50ddfa30a0ea8a46c3.webp') + ') center top/cover no-repeat';
       out.refX = 'all:unset;cursor:pointer;position:absolute;right:14px;top:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,244,222,.15);border:2px solid #8A7A63;display:flex;align-items:center;justify-content:center;font-size:20px;color:#FFF4DE;z-index:6';
       if (clay) {
         out.boardS = 'position:absolute;left:25px;top:204px;width:340px;height:174px;background:url(' + AS.wedge_board + ') center/contain no-repeat';
