@@ -584,7 +584,7 @@ body:has([data-pano]) a[aria-label^="이야기 진행"]{display:none !important}
     </div>
     <div data-panel="2" data-drop="glaze" style="{{pst2}}">
       <sc-if value="{{pv2}}" hint-placeholder-val="{{true}}">
-<div data-gzstand="1" aria-hidden="true" style="position:absolute;left:0;top:0;width:390px;height:696px;pointer-events:none"><div aria-hidden="true" style="position:absolute;left:45px;top:561px;width:300px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,26,15,0.32),rgba(43,26,15,0));pointer-events:none"></div><img dc-src="{{standImg}}" alt="" draggable="false" style="position:absolute;left:62px;top:485px;width:266px;height:87px"><div aria-hidden="true" style="position:absolute;left:-4px;top:674px;width:208px;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,26,15,0.26),rgba(43,26,15,0));pointer-events:none"></div><img src="gfx/OBJ_GLAZE_BENCH.webp" alt="" draggable="false" style="position:absolute;left:-2px;top:632px;width:210px;height:31px"></div><div data-gzwrap="1" style="{{gzWrap}}"><div style="position:absolute;left:0.0px;top:-56.0px;width:390px;height:754px;transform:scale(1.0000);transform-origin:0 0">
+<div data-gzstand="1" aria-hidden="true" style="position:absolute;left:0;top:0;width:390px;height:696px;pointer-events:none"><div aria-hidden="true" style="position:absolute;left:45px;top:561px;width:300px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,26,15,0.32),rgba(43,26,15,0));pointer-events:none"></div><img dc-src="{{standImg}}" alt="" aria-hidden="true" draggable="false" style="position:absolute;left:62px;top:485px;width:266px;height:87px;pointer-events:none"><div aria-hidden="true" style="position:absolute;left:-4px;top:674px;width:208px;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,26,15,0.26),rgba(43,26,15,0));pointer-events:none"></div><img src="gfx/OBJ_GLAZE_BENCH.webp" alt="" aria-hidden="true" draggable="false" style="position:absolute;left:-2px;top:632px;width:210px;height:31px;pointer-events:none"></div><div data-gzwrap="1" style="{{gzWrap}}"><div style="position:absolute;left:0.0px;top:-56.0px;width:390px;height:754px;transform:scale(1.0000);transform-origin:0 0">
 <div class="navdrop" data-zst="Glaze" style="position:absolute;left:0;top:0;width:390px;height:754px;overflow:hidden">
 <div class="bg-bg-glaze" style="position:relative;width:390px;height:844px;overflow:hidden;color:#2B1A0F">
   <div aria-hidden="true" data-area="1" style="position:absolute;left:104px;top:190px;width:182px;height:298px;box-sizing:border-box;border:2px dashed #6B4A2C;border-radius:16px;background:rgba(255,248,235,.16);pointer-events:none"></div>
@@ -820,17 +820,17 @@ body:has([data-pano]) a[aria-label^="이야기 진행"]{display:none !important}
       </sc-if>
       <sc-if value="{{gzBrush}}" hint-placeholder-val="{{false}}">
         <div data-drop="paint" role="group" aria-label="붓 시유대 · {{pt.name}}" style="{{gzBoard}}">
-          <div style="position:absolute;inset:0;border-radius:22px;background:radial-gradient(circle at 50% 40%,#F3E3C4,#D9BE96);border:4px solid #8A6440;box-shadow:0 6px 0 #5B3A24;box-sizing:border-box"></div>
+          <div style="position:absolute;inset:0;box-sizing:border-box;border-image:url(gfx/UI_PANEL.webp) 50 fill/15px stretch;filter:drop-shadow(0 5px 0 rgba(43,26,15,.35))"></div>
           <sc-if value="{{pt.empty}}" hint-placeholder-val="{{true}}">
             <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none"><svg width="70" height="60" viewBox="0 0 56 64" aria-hidden="true"><path d="M44 4 L30 30" stroke="#8A5A36" stroke-width="5" stroke-linecap="round"></path><path d="M30 30 L26 38" stroke="#2B1A0F" stroke-width="5" stroke-linecap="round"></path><ellipse cx="28" cy="52" rx="25" ry="7" fill="#A97B52" stroke="#5B3A24" stroke-width="2.5"></ellipse></svg><span style="padding:5px 12px;border-radius:12px;background:rgba(43,26,15,.82);font-family:'Jua',sans-serif;font-size:14px;line-height:1.35;color:#FFE7A8;text-align:center">붓 시유대<br>선반의 기물을 끌어다 올려요</span></div>
           </sc-if>
           <sc-if value="{{pt.on}}" hint-placeholder-val="{{false}}">
             <span style="position:absolute;left:0;right:0;top:-19px;text-align:center;font-family:'Jua',sans-serif;font-size:13px;color:#2B1A0F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">붓 시유 · {{pt.name}}</span>
-            <div style="position:absolute;left:5px;top:5px"><svg data-paint-svg="1" data-bw="{{pt.bw}}" width="300" height="252" viewBox="{{pt.pot.vb}}" onPointerDown="{{pt.down}}" style="touch-action:none;cursor:crosshair"><path data-pbody="1" d="{{pt.pot.d}}" fill="{{pt.pot.fill}}"></path><path d="{{pt.pot.d}}" fill="url(#potShade)" opacity=".75"></path><path d="{{pt.pot.d}}" fill="none" stroke="{{pt.pot.edge}}" stroke-width="{{pt.pot.sw}}"></path><path d="{{pt.pot.b0}}" fill="none" stroke="{{pt.pot.c0}}" stroke-width="{{pt.bw}}" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{pt.pot.b1}}" fill="none" stroke="{{pt.pot.c1}}" stroke-width="{{pt.bw}}" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{pt.pot.b2}}" fill="none" stroke="{{pt.pot.c2}}" stroke-width="{{pt.bw}}" stroke-linecap="round" stroke-linejoin="round"></path><ellipse data-prim="1" cx="0" cy="{{pt.pot.rimY}}" rx="{{pt.pot.rimRx}}" ry="{{pt.pot.rimRy}}" fill="{{pt.pot.inner}}" stroke="{{pt.pot.edge}}" stroke-width="{{pt.pot.sw}}"></ellipse><path data-prim="1" d="{{pt.pot.rimD}}" fill="{{pt.pot.inner}}" stroke="{{pt.pot.edge}}" stroke-width="{{pt.pot.sw}}" stroke-linejoin="round"></path><path d="{{pt.live}}" fill="none" stroke="{{pt.col}}" stroke-width="{{pt.bw}}" stroke-linecap="round" stroke-linejoin="round" opacity=".95"></path><circle data-paint-tip="1" cx="0" cy="0" r="3" fill="none" stroke="#2B1A0F" stroke-width="1.2" opacity="0"></circle></svg></div>
-            <span style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11px;color:#5B3A24;pointer-events:none">{{pt.hint}}</span>
-            <button type="button" onClick="{{pt.rotL}}" aria-label="왼쪽으로 돌리기" style="all:unset;cursor:pointer;position:absolute;left:6px;top:8px;width:36px;height:36px;border-radius:50%;background:#FFF4DE;border:3px solid #8A6440;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:13px;color:#5B3A24">◀</button>
-            <button type="button" onClick="{{pt.rotR}}" aria-label="오른쪽으로 돌리기" style="all:unset;cursor:pointer;position:absolute;right:6px;top:8px;width:36px;height:36px;border-radius:50%;background:#FFF4DE;border:3px solid #8A6440;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:13px;color:#5B3A24">▶</button>
-            <div style="position:absolute;left:46px;right:46px;top:10px;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none"><span style="padding:1px 9px;border-radius:9px;background:rgba(43,26,15,.8);font-family:'Jua',sans-serif;font-size:12px;color:#FFE7A8">{{pt.viewTxt}}</span><span style="display:flex;gap:3px"><sc-for list="{{pt.cnt}}" as="cn" hint-placeholder-count="4"><span style="{{cn.st}}">{{cn.t}}</span></sc-for></span></div>
+            <div style="position:absolute;left:14px;top:44px"><svg data-paint-svg="1" data-bw="{{pt.bw}}" width="282" height="192" viewBox="{{pt.pot.vb}}" onPointerDown="{{pt.down}}" style="touch-action:none;cursor:crosshair"><path data-pbody="1" d="{{pt.pot.d}}" fill="{{pt.pot.fill}}"></path><path d="{{pt.pot.d}}" fill="url(#potShade)" opacity=".75"></path><path d="{{pt.pot.d}}" fill="none" stroke="{{pt.pot.edge}}" stroke-width="{{pt.pot.sw}}"></path><path d="{{pt.pot.b0}}" fill="none" stroke="{{pt.pot.c0}}" stroke-width="{{pt.bw}}" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{pt.pot.b1}}" fill="none" stroke="{{pt.pot.c1}}" stroke-width="{{pt.bw}}" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{pt.pot.b2}}" fill="none" stroke="{{pt.pot.c2}}" stroke-width="{{pt.bw}}" stroke-linecap="round" stroke-linejoin="round"></path><ellipse data-prim="1" cx="0" cy="{{pt.pot.rimY}}" rx="{{pt.pot.rimRx}}" ry="{{pt.pot.rimRy}}" fill="{{pt.pot.inner}}" stroke="{{pt.pot.edge}}" stroke-width="{{pt.pot.sw}}"></ellipse><path data-prim="1" d="{{pt.pot.rimD}}" fill="{{pt.pot.inner}}" stroke="{{pt.pot.edge}}" stroke-width="{{pt.pot.sw}}" stroke-linejoin="round"></path><path d="{{pt.live}}" fill="none" stroke="{{pt.col}}" stroke-width="{{pt.bw}}" stroke-linecap="round" stroke-linejoin="round" opacity=".95"></path><circle data-paint-tip="1" cx="0" cy="0" r="3" fill="none" stroke="#2B1A0F" stroke-width="1.2" opacity="0"></circle></svg></div>
+            <span style="position:absolute;left:16px;right:16px;bottom:11px;text-align:center;font-size:11px;font-weight:700;color:#7A5434;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{pt.hint}}</span>
+            <button type="button" onClick="{{pt.rotL}}" aria-label="왼쪽으로 돌리기" style="all:unset;cursor:pointer;position:absolute;top:13px;width:32px;height:30px;box-sizing:border-box;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_ICON_FRAME.webp) 18 fill/6px stretch;display:flex;align-items:center;justify-content:center;font-size:12px;color:#5B3A24;left:16px">◀</button>
+            <button type="button" onClick="{{pt.rotR}}" aria-label="오른쪽으로 돌리기" style="all:unset;cursor:pointer;position:absolute;top:13px;width:32px;height:30px;box-sizing:border-box;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_ICON_FRAME.webp) 18 fill/6px stretch;display:flex;align-items:center;justify-content:center;font-size:12px;color:#5B3A24;right:16px">▶</button>
+            <div style="position:absolute;left:52px;right:52px;top:15px;height:26px;display:flex;align-items:center;justify-content:center;gap:6px;pointer-events:none"><span style="font-family:'Jua',sans-serif;font-size:13px;color:#5B3A24">{{pt.viewTxt}}</span><span style="display:flex;gap:3px"><sc-for list="{{pt.cnt}}" as="cn" hint-placeholder-count="4"><span style="{{cn.st}}">{{cn.t}}</span></sc-for></span></div>
           </sc-if>
         </div>
           <div role="toolbar" aria-label="붓 · 지우개 · 도장" style="position:absolute;left:4px;right:4px;top:482px;z-index:12;display:flex;gap:4px;justify-content:center"><sc-for list="{{ptTools}}" as="tl" hint-placeholder-count="7"><button type="button" aria-pressed="{{tl.on}}" aria-label="{{tl.aria}}" onClick="{{tl.tap}}" style="{{tl.st}}"><svg width="26" height="26" viewBox="-14 -14 28 28" aria-hidden="true"><path d="{{tl.ico}}" fill="none" stroke="#3E2616" stroke-width="{{tl.icoW}}" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{tl.label}}</span></button></sc-for></div>
@@ -838,11 +838,11 @@ body:has([data-pano]) a[aria-label^="이야기 진행"]{display:none !important}
             <sc-for list="{{pbuckets}}" as="bk" hint-placeholder-count="3"><div role="radio" aria-label="{{bk.aria}}" onPointerDown="{{bk.down}}" style="{{bk.st}}"><img src="_blob/55218b400577c68d037a6a6284cc431e.png" alt="" aria-hidden="true" draggable="false" style="position:absolute;left:0;top:6px;width:56px;height:50px;object-fit:contain;pointer-events:none"><span style="{{bk.liq}}"></span><span style="{{bk.tagSt}}">{{bk.tag}}</span></div></sc-for>
           </div>
         <sc-if value="{{pt.on}}" hint-placeholder-val="{{false}}">
-          <button type="button" onClick="{{pt.save}}" aria-label="다 그렸어요" style="all:unset;cursor:pointer;position:absolute;left:313px;top:534px;width:72px;height:66px;z-index:26;box-sizing:border-box;border-radius:14px;background:#3B7A32;border:3px solid #2F6328;box-shadow:0 3px 0 rgba(43,26,15,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Jua',sans-serif;font-size:13px;line-height:1.15;color:#FFFDF5;text-align:center">✓<br>다 그렸어요</button>
+          <button type="button" onClick="{{pt.save}}" aria-label="다 그렸어요" style="all:unset;cursor:pointer;position:absolute;left:313px;top:540px;width:72px;height:58px;z-index:26;box-sizing:border-box;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_BTN_GREEN.webp) 44 60 fill/16px 22px stretch;color:#FFFDF5;text-shadow:0 2px 0 #234A1E;filter:drop-shadow(0 3px 0 rgba(43,26,15,.35));display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Jua',sans-serif;font-size:13px;line-height:1.15;text-align:center">✓<br>다 그렸어요</button>
         </sc-if>
       </sc-if>
       <sc-if value="{{gzBtn.show}}" hint-placeholder-val="{{true}}">
-      <div role="button" tabindex="0" aria-label="{{gzBtn.aria}}" onClick="{{gzBtn.tap}}" style="position:absolute;left:313px;top:606px;width:72px;height:66px;z-index:25;border-radius:14px;background:#FFF4DE;border:3px solid #8A6440;box-shadow:0 3px 0 rgba(43,26,15,.45);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:3px;box-sizing:border-box">
+      <div role="button" tabindex="0" aria-label="{{gzBtn.aria}}" onClick="{{gzBtn.tap}}" style="position:absolute;left:313px;top:606px;width:72px;height:66px;z-index:25;border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_CARD.webp) 28 fill/10px stretch;filter:drop-shadow(0 3px 0 rgba(43,26,15,.3));cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:3px;box-sizing:border-box">
         <img dc-src="{{gzBtn.img}}" alt="" aria-hidden="true" style="width:54px;height:38px;object-fit:contain"><img src="gfx/ICON_SWAP.webp" alt="" aria-hidden="true" style="position:absolute;right:-6px;top:-8px;width:24px;height:24px">
         <span style="font-family:'Jua',sans-serif;font-size:11px;line-height:1.1;color:#5B3A24;text-align:center">{{gzBtn.txt}}</span>
       </div>
@@ -857,7 +857,7 @@ body:has([data-pano]) a[aria-label^="이야기 진행"]{display:none !important}
     </div>
     <div data-panel="3" style="{{pst3}}">
       <sc-if value="{{pv3}}" hint-placeholder-val="{{true}}">
-<div aria-hidden="true" style="position:absolute;left:0;top:0;width:390px;height:696px;pointer-events:none"><img src="gfx/OBJ_KILN_APRON.webp" alt="" draggable="false" style="position:absolute;left:44px;top:524px;width:350px;height:26px"><div aria-hidden="true" style="position:absolute;left:55px;top:532px;width:340px;height:28px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,26,15,0.30),rgba(43,26,15,0));pointer-events:none"></div><div aria-hidden="true" style="position:absolute;left:-4px;top:632px;width:132px;height:20px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,26,15,0.30),rgba(43,26,15,0));pointer-events:none"></div></div>      <img dc-src="{{kilnImg}}" alt="" aria-hidden="true" draggable="false" style="position:absolute;left:52px;top:84px;width:346px;height:457px;pointer-events:none;filter:drop-shadow(0 6px 3px rgba(43,26,15,.25))">
+<div aria-hidden="true" style="position:absolute;left:0;top:0;width:390px;height:696px;pointer-events:none"><img src="gfx/OBJ_KILN_APRON.webp" alt="" aria-hidden="true" draggable="false" style="position:absolute;left:44px;top:524px;width:350px;height:26px;pointer-events:none"><div aria-hidden="true" style="position:absolute;left:55px;top:532px;width:340px;height:28px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,26,15,0.30),rgba(43,26,15,0));pointer-events:none"></div><div aria-hidden="true" style="position:absolute;left:-4px;top:632px;width:132px;height:20px;border-radius:50%;background:radial-gradient(closest-side,rgba(43,26,15,0.30),rgba(43,26,15,0));pointer-events:none"></div></div>      <img dc-src="{{kilnImg}}" alt="" aria-hidden="true" draggable="false" style="position:absolute;left:52px;top:84px;width:346px;height:457px;pointer-events:none;filter:drop-shadow(0 6px 3px rgba(43,26,15,.25))">
       <div role="group" aria-label="가마 칸 6개 · {{kHead}}" style="position:absolute;left:84px;top:232px;width:282px;display:grid;grid-template-columns:repeat(3,84px);gap:26px 15px;z-index:4">
         <sc-for list="{{kilns}}" as="kn" hint-placeholder-count="9">
           <div data-kiln="{{kn.idx}}" data-kfree="{{kn.free}}" role="button" aria-label="{{kn.aria}}" onPointerDown="{{kn.down}}" style="{{kn.box}}">
@@ -4104,6 +4104,7 @@ class Ctl_ds extends StationBase {
       var pt = ev.type === 'pointercancel' ? null : self.dragPt(ev.clientX, ev.clientY), over = pt && pt.over !== from ? pt.over : '';
       self.setState({ drag: null });
       var g = self.state.g, p = g.pieces[sid]; if (!p) { return; }
+      if (window.__pano && window.__dispDrop && from === 'store' && over !== 'sell' && over !== 'smash' && over !== 'store') { window.__dispDrop(sid, ev.clientX, ev.clientY); return; } /* 공방 화면 : 전시대 칸(조건 확인)으로 */
       if (over === 'shelf') {
         var n = 0; for (var k in g.pieces) { if (g.pieces[k].where === 'shelf') { n++; } }
         if (n >= 6) { self.say('진열대가 가득 찼어요 · 먼저 하나를 내려요'); return; }
@@ -4227,7 +4228,7 @@ class Ctl_ds extends StationBase {
     var cfQs = []; cfIds.forEach(function (pid) { var r0 = RQ[pid], pp0 = g.pieces[pid]; if (r0 && pp0) { cfQs.push(pp0.name + ' → 「' + r0.t + '」 준비 ' + r0.have + '/' + r0.n + (r0.rw ? ' · 보상 ' + r0.rw : '')); } });
     cfIds.forEach(function (pid) { var pp = g.pieces[pid]; if (!pp) { return; } cfSum += pp.value || 0; cfRows.push({ name: pp.name, grade: pp.grade, value: (pp.value || 0).toLocaleString(), badge: badgeOf(pp.grade, ';font-size:10px;padding:0 6px'), pot: self.potOf(pp, GC[pp.glaze] || '#F2EFE6') }); });
     return {
-      storeArea: 'position:absolute;left:14px;right:14px;top:494px;bottom:14px;box-sizing:border-box;padding:10px;border-radius:18px;display:flex;flex-direction:column;gap:8px;' + (D && D.from === 'shelf' ? (D.over === 'store' ? 'background:#FFF6D8;border:3px solid #E3B23C;box-shadow:0 0 0 3px #FFD66B,0 0 22px rgba(255,214,107,.9)' : 'background:rgba(255,244,222,.92);border:3px dashed #B8923F') : 'background:rgba(255,244,222,.92);border:3px solid #5B3A24'),
+      storeArea: 'position:absolute;left:14px;right:14px;' + (window.__pano ? 'top:518px;' : 'top:494px;') + 'bottom:14px;box-sizing:border-box;padding:10px;border-radius:18px;display:flex;flex-direction:column;gap:8px;' + (D && D.from === 'shelf' ? (D.over === 'store' ? 'background:#FFF6D8;border:3px solid #E3B23C;box-shadow:0 0 0 3px #FFD66B,0 0 22px rgba(255,214,107,.9)' : 'background:rgba(255,244,222,.92);border:3px dashed #B8923F') : 'background:rgba(255,244,222,.92);border:3px solid #5B3A24'),
       shelfArea: 'position:absolute;left:14px;right:14px;top:86px;height:322px;box-sizing:border-box;padding:52px 40px 0 38px;border-radius:18px;' + (D && D.from !== 'shelf' ? (D.over === 'shelf' ? 'box-shadow:0 0 0 4px #FFD66B,0 0 22px rgba(255,214,107,.9);background:rgba(255,231,168,.25)' : 'box-shadow:0 0 0 3px rgba(255,231,168,.6)') : ''),
       barNormal: !this.state.sellMode && !D, sellMode: !!this.state.sellMode && !D, dragOn: !!D,
       sellN: sellIds.length, sellSum: sellSum.toLocaleString(),
@@ -5306,6 +5307,7 @@ class Component extends DCLogic {
     window.__panoPay = function (pay, m0, items) { return self.payMul(pay, m0, items); };
     window.__panoGuests = function (ctl, list, g2) { return self.counterGuests(ctl, list, g2); };
     window.__glzCarry = function (ev, id, back) { self.glzCarry(ev, id, back); };
+    window.__dispDrop = function (pid, x, y) { return self.dispDrop(pid, x, y); }; /* 보관함에서 끌어 전시대 칸에 놓기 */
     window.__wEmpty = g.wEmpty === true; /* 예전 저장(값 없음)은 흙이 올라간 상태로 시작 */ window.__mainHost = this;
     window.__wEmptyTap = function () { self.say('물레가 비었어요 · 아래 흙판의 흙을 골라 올려요'); self.sfx('fail'); };
     this.sl = 780; this.base = 3; /* 화면 5칸을 고리처럼 : 보고 있는 화면을 늘 가운데(2번 칸)에 두고 양옆에 앞뒤 화면을 깐다 */
@@ -6340,8 +6342,18 @@ class Component extends DCLogic {
   gzSwap() {
     var g = this.loadG(), G = this.ctls.Glaze, to = this.gzMode === 'brush' ? 'dip' : 'brush';
     if (to === 'brush' && !(g.fac || {}).paint) { this.say('붓 시유대는 상점 「설비」에서 설치해요'); this.sfx('fail'); return; }
-    if (to === 'brush' && ((G && G.state.sel) || g.glzWait)) { this.say('시유그릇의 기물을 먼저 선반에 옮겨요'); this.sfx('fail'); return; }
-    if (to === 'dip' && this.paint) { this.say('그리던 기물을 먼저 「다 그렸어요」나 「내려놓기」로 정리해요'); this.sfx('fail'); return; }
+    /* 설비를 바꿀 때 올려 둔 기물은 저절로 선반으로 */
+    if (to === 'brush' && ((G && G.state.sel) || g.glzWait)) {
+      var sid = g.glzWait || G.state.sel, sIt = (g.glazeList || []).filter(function (x) { return x.id === sid; })[0], toUp = !g.glzWait && sIt && !sIt.recoat;
+      var gpo = document.getElementById('gpot'), ghH = gpo ? gpo.outerHTML : '', okS = false, selfW = this;
+      this.autoShelf(sid, '#gpot', ghH, '[data-rail="' + (toUp ? 'rf' : 'rg') + '"] [data-q="' + sid + '"] svg', function () { okS = toUp ? selfW.unloadGlaze(sid) : selfW.shelveGlazed(sid); });
+      if (!okS) { this.say('선반에 자리가 없어 시유그릇의 기물을 옮기지 못했어요'); this.sfx('fail'); return; }
+    }
+    if (to === 'dip' && this.paint) {
+      var P0 = this.paint, drawn = P0.strokes.length || [0, 1, 2, 3].some(function (k) { return k !== P0.view && (P0.sv[k] || []).length; });
+      if (drawn) { this.paintSave(); if (this.paint) { return; } } /* 그린 무늬가 있으면 「다 그렸어요」와 같이 마무리 */
+      else { var svD = document.querySelector('[data-paint-svg]'), pid0 = P0.id, rs0 = P0.st === 'g' ? 'rf' : 'rg', selfD = this; this.autoShelf(pid0, '[data-paint-svg]', svD ? svD.outerHTML : '', '[data-rail="' + rs0 + '"] [data-q="' + pid0 + '"] svg', function () { selfD.paint = null; }); }
+    }
     this.gzMode = to; this.gzAt = Date.now(); this.sfx('thud'); var self = this; setTimeout(function () { self.bump(); }, 1100);
     this.say(to === 'brush' ? '붓 시유대 · 선반의 기물을 끌어다 올려요 (담금 시유한 기물도 돼요)' : '담금 시유대 · 선반의 기물을 시유그릇에 넣어요'); this.bump();
   }
@@ -6372,19 +6384,30 @@ class Component extends DCLogic {
     var r = it.prof && it.prof.length > 2 ? it.prof : null, H = it.H || 110; if (!r) { return Math.abs(q[0]) < 60 && q[1] < 0 && q[1] > -H; } if (q[1] > -1 || q[1] < -H + 1) { return false; } var f = (-q[1] / H) * (r.length - 1), j = Math.floor(f), rr = r[j] + (r[Math.min(r.length - 1, j + 1)] - r[j]) * (f - j); return Math.abs(q[0]) <= rr - 1.5; }
   /* 도장 : 획(선)으로 만든 무늬라 그리는 쪽 코드(2D·3D·소성 후)가 그대로 그린다 */
   STAMPS() { return [['dot', '점'], ['plum', '매화'], ['ring', '동그라미'], ['wave', '물결'], ['star', '별']]; }
-  stampPath(k, x, y, s) { function f(v) { return (+v).toFixed(1); } function dot(a, b) { return 'M' + f(a) + ' ' + f(b) + ' l0.1 0'; }
-    if (k === 'plum') { var o = dot(x, y); for (var i = 0; i < 5; i++) { var a = -Math.PI / 2 + i * Math.PI * 2 / 5; o += ' ' + dot(x + Math.cos(a) * s * 0.9, y + Math.sin(a) * s * 0.9); } return o; }
-    if (k === 'ring') { var r = s * 0.9; return 'M' + f(x - r) + ' ' + f(y) + ' a' + f(r) + ' ' + f(r) + ' 0 1 0 ' + f(2 * r) + ' 0 a' + f(r) + ' ' + f(r) + ' 0 1 0 ' + f(-2 * r) + ' 0'; }
-    if (k === 'wave') { var w = s * 1.1; return 'M' + f(x - 2 * w) + ' ' + f(y) + ' q' + f(w / 2) + ' ' + f(-w * 0.7) + ' ' + f(w) + ' 0 t' + f(w) + ' 0 t' + f(w) + ' 0 t' + f(w) + ' 0'; }
-    if (k === 'star') { var o2 = ''; for (var j = 0; j <= 5; j++) { var b = -Math.PI / 2 + (j * 2 % 5) * Math.PI * 2 / 5; o2 += (j ? ' L' : 'M') + f(x + Math.cos(b) * s) + ' ' + f(y + Math.sin(b) * s); } return o2; }
-    return dot(x, y); }
+  /* 도장 무늬 : 획(선)으로만 그리지만 부드러운 곡선 테두리라 찍은 자국처럼 보인다 */
+  stampW(k, bw) { return k === 'dot' ? bw * 1.8 : Math.max(1, bw * 0.55); }
+  stampPath(k, x, y, s) { function f(v) { return (+v).toFixed(1); }
+    function polar(rf, n, close) { var o = ''; for (var i = 0; i <= n; i++) { var a = -Math.PI / 2 + i / n * Math.PI * 2, r = rf(a); o += (i ? ' L' : 'M') + f(x + Math.cos(a) * r) + ' ' + f(y + Math.sin(a) * r); } return o + (close ? ' Z' : ''); }
+    function circ(r) { return 'M' + f(x - r) + ' ' + f(y) + ' a' + f(r) + ' ' + f(r) + ' 0 1 0 ' + f(2 * r) + ' 0 a' + f(r) + ' ' + f(r) + ' 0 1 0 ' + f(-2 * r) + ' 0'; }
+    if (k === 'plum') { /* 둥근 꽃잎 다섯 장 + 꽃술 */
+      var o = polar(function (a) { var c = Math.abs(Math.cos((a + Math.PI / 2) * 2.5)); return s * (0.42 + 0.58 * Math.pow(c, 0.6)); }, 60, true) + ' ' + circ(s * 0.17);
+      for (var i2 = 0; i2 < 5; i2++) { var b2 = -Math.PI / 2 + Math.PI / 5 + i2 * Math.PI * 2 / 5; o += ' M' + f(x + Math.cos(b2) * s * 0.22) + ' ' + f(y + Math.sin(b2) * s * 0.22) + ' L' + f(x + Math.cos(b2) * s * 0.4) + ' ' + f(y + Math.sin(b2) * s * 0.4); }
+      return o; }
+    if (k === 'ring') { return circ(s * 0.92) + ' ' + circ(s * 0.5) + ' M' + f(x) + ' ' + f(y) + ' l0.1 0'; } /* 겹동그라미 + 가운데 점 */
+    if (k === 'wave') { var w = s * 0.55, o3 = ''; [-0.36, 0.36].forEach(function (dy) { var yy = y + dy * s, x0 = x - 2 * w; o3 += 'M' + f(x0) + ' ' + f(yy); for (var q = 0; q < 3; q++) { o3 += ' C' + f(x0 + w * 0.35) + ' ' + f(yy - w * 0.55) + ' ' + f(x0 + w * 0.65) + ' ' + f(yy - w * 0.55) + ' ' + f(x0 + w) + ' ' + f(yy) + ' C' + f(x0 + w * 1.35) + ' ' + f(yy + w * 0.55) + ' ' + f(x0 + w * 1.65) + ' ' + f(yy + w * 0.55) + ' ' + f(x0 + 2 * w) + ' ' + f(yy); x0 += 2 * w; if (q === 1) { break; } } o3 += ' '; }); return o3.trim(); } /* 겹물결 두 줄 */
+    if (k === 'star') { /* 끝이 둥근 별 */
+      var pts = []; for (var j = 0; j < 10; j++) { var b = -Math.PI / 2 + j * Math.PI / 5, rr = j % 2 ? s * 0.46 : s; pts.push([x + Math.cos(b) * rr, y + Math.sin(b) * rr]); }
+      var m0 = [(pts[9][0] + pts[0][0]) / 2, (pts[9][1] + pts[0][1]) / 2], o2 = 'M' + f(m0[0]) + ' ' + f(m0[1]);
+      for (var j2 = 0; j2 < 10; j2++) { var P1 = pts[j2], P2 = pts[(j2 + 1) % 10]; o2 += ' Q' + f(P1[0]) + ' ' + f(P1[1]) + ' ' + f((P1[0] + P2[0]) / 2) + ' ' + f((P1[1] + P2[1]) / 2); }
+      return o2 + ' Z'; }
+    return 'M' + f(x) + ' ' + f(y) + ' l0.1 0'; }
   paintDown(e) {
     var P = this.paint, it = this.paintItem(), self = this; if (!P || !it) { return; } if (e.cancelable) { e.preventDefault(); }
     var pid = e.pointerId, svg = document.querySelector('[data-paint-svg]');
     if (P.tool === 'stamp') { /* 도장 : 짚은 자리에 한 번 찍는다 */
       var qs = this.paintPt(e, true); if (!svg || !qs) { return; } if (!this.paintIn(it, qs)) { this.say('기물 위에 찍어요'); return; }
-      var bw = +(svg.getAttribute('data-bw') || 3), sz = Math.max(4, bw * 2.4);
-      P.strokes = P.strokes.concat([{ c: P.col, g: P.gk, k: 'st', w: bw, x: qs[0], y: qs[1], p: this.stampPath(P.stamp, qs[0], qs[1], sz) }]).slice(-60); P.used[P.gk] = 1; this.sfx('tap'); try { window.__buzz && window.__buzz(6); } catch (eb) {} this.bump(); return;
+      var bw = +(svg.getAttribute('data-bw') || 3), sz = Math.max(6, bw * 3.4);
+      P.strokes = P.strokes.concat([{ c: P.col, g: P.gk, k: 'st', w: this.stampW(P.stamp, bw), x: qs[0], y: qs[1], p: this.stampPath(P.stamp, qs[0], qs[1], sz) }]).slice(-60); P.used[P.gk] = 1; this.sfx('tap'); try { window.__buzz && window.__buzz(6); } catch (eb) {} this.bump(); return;
     }
     if (P.tool === 'erase') { /* 지우개 : 문지른 자리에 닿은 획·도장을 통째로 지운다 */
       var bwE = +(svg && svg.getAttribute('data-bw') || 3), RE = Math.max(6, bwE * 2.2), n0 = P.strokes.length;
@@ -6462,6 +6485,22 @@ class Component extends DCLogic {
     if (st === 'filled') { this.say('이미 전시한 자리예요 · 한 번 올린 작품은 그대로 둬요'); return; }
     this.dispPk = true; this.dispCf = ''; this.sfx('tap'); this.bump(); }
   dispSlot() { var id = this.dispSel, L = this.dispCur().slots; return L.filter(function (x) { return x.id === id; })[0] || null; }
+  /* 보관 중인 작품을 끌어 전시대 칸에 놓았을 때 : 그 칸의 조건을 먼저 본다 (맞으면 확인 단계로 · 한 번 더 누르면 전시) */
+  dispDrop(pid, x, y) {
+    var els = document.querySelectorAll('[data-dispslot]'), hitId = '';
+    for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (r.width && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) { hitId = els[i].getAttribute('data-dispslot'); break; } }
+    if (!hitId) { this.say('전시대 칸 위에 놓아요'); this.sfx('fail'); return false; }
+    var g = this.loadG(), Q = this.qlib(), sl = this.dispCur().slots.filter(function (z) { return z.id === hitId; })[0]; if (!sl) { return false; }
+    this.dispSel = sl.id; this.dispCf = '';
+    if (sl.fixed) { this.say('할머니 쪽지 자리예요 · 다른 칸에 놓아요'); this.sfx('fail'); this.bump(); return false; }
+    var st = this.dispState(g, sl);
+    if (st === 'locked') { this.say('「' + Q.chTitle(sl.line, sl.ch) + '」 챕터를 끝내면 열리는 자리예요'); this.sfx('fail'); this.bump(); return false; }
+    if (st === 'filled') { this.say('이미 전시한 자리예요'); this.sfx('fail'); this.bump(); return false; }
+    var p = (g.pieces || {})[pid]; if (!p) { return false; }
+    var miss = Q.dispChecks(p, sl.need).filter(function (z) { return !z.ok; }).map(function (z) { return z.t; });
+    if (miss.length) { this.say('이 칸 조건에 안 맞아요 · ' + miss.join(' · ') + ' 필요'); this.sfx('fail'); this.bump(); return false; }
+    this.dispPk = true; this.dispPut(pid); return true;
+  }
   dispPut(pid) {
     var g = this.loadG(), Q = this.qlib(), sl = this.dispSlot(); if (!sl) { return; }
     var p = (g.pieces || {})[pid]; if (!p || p.where !== 'store') { return; }
@@ -6891,8 +6930,8 @@ class Component extends DCLogic {
     v.pbuckets = []; var BP = this.paint || this.bpref(); /* 붓 도구·색은 기물을 올리기 전에도 고를 수 있다 */
     v.ptTools = (function () { var IC = { brush: 'M15 -15 L-3 3 M-3 3 Q-9 5 -10 11 Q-4 11 -1 6', erase: 'M-10 4 L2 -8 L10 0 L-2 12 Z M-6 0 L6 8' }
           return [['brush', '붓'], ['erase', '지우개']].concat(Q.unl(g, 'stamp') ? self.STAMPS() : []) /* 도장은 전시대 ②로 해금 */.map(function (t) { var isS = t[0] !== 'brush' && t[0] !== 'erase', on = isS ? (BP.tool === 'stamp' && BP.stamp === t[0]) : BP.tool === t[0];
-            return { ico: isS ? self.stampPath(t[0], 0, 0, 8) : IC[t[0]], icoW: isS ? 3.4 : 2.6, label: t[1], aria: t[0] === 'brush' ? '붓으로 긋기' : (t[0] === 'erase' ? '지우개 · 문지른 획 지우기' : t[1] + ' 도장 찍기'), on: on ? 'true' : 'false',
-              st: 'all:unset;cursor:pointer;box-sizing:border-box;width:44px;height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:Jua,sans-serif;font-size:10px;' + (on ? 'background:#FFE7A8;border:3px solid #E3B23C;color:#2B1A0F' : 'background:#FFF4DE;border:3px solid #8A6440;color:#5B3A24'),
+            return { ico: isS ? self.stampPath(t[0], 0, 0, 9.5) : IC[t[0]], icoW: isS ? (t[0] === 'dot' ? 6 : 1.9) : 2.6, label: t[1], aria: t[0] === 'brush' ? '붓으로 긋기' : (t[0] === 'erase' ? '지우개 · 문지른 획 지우기' : t[1] + ' 도장 찍기'), on: on ? 'true' : 'false',
+              st: 'all:unset;cursor:pointer;box-sizing:border-box;width:44px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:Jua,sans-serif;font-size:10px;transition:transform .12s;' + (on ? 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_SLOT.webp) 26 fill/8px stretch;filter:drop-shadow(0 0 3px #E3B23C) drop-shadow(0 0 1px #E3B23C);transform:translateY(-3px);color:#2B1A0F' : 'border:0;border-radius:0;background:none;box-shadow:none;border-image:url(gfx/UI_ICON_FRAME.webp) 18 fill/6px stretch;color:#5B3A24'),
               tap: function () { [self.paint, self.bpref()].forEach(function (o) { if (!o) { return; } if (isS) { o.tool = 'stamp'; o.stamp = t[0]; } else { o.tool = t[0]; } }); self.bump(); } }; }); })();
     if (this.gzMode === 'brush') { var PTb = BP, Gcb = this.ctls.Glaze;
       v.pbuckets = (GZ.glazes || []).slice(0, 5).map(function (b, i) {
@@ -7024,7 +7063,7 @@ class Component extends DCLogic {
     /* 좌우 공정 이동 탭 : 화면 양 끝에 이웃 공정 이름 (고리 순서 카운터-물레-유약-가마-전시) */
     var PNM = ['카운터', '물레', '유약', '가마', '전시'], curP = this.md(Math.round(this.lp())), pL = (curP + 4) % 5, pR = (curP + 1) % 5, navHide = !!this.dispPk || !!this.carryId;
     var NAVB = 'all:unset;cursor:pointer;box-sizing:border-box;width:30px;padding:9px 0 10px;display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(43,26,15,.8);border:2px solid #A97B52;font-family:Jua,sans-serif;font-size:12.5px;line-height:1.05;color:#FFE7A8;box-shadow:0 3px 0 rgba(43,26,15,.35);';
-    v.navTop = curP === 0 ? 196 : 440; /* 카운터는 대사창을 피해 위쪽 */
+    v.navTop = curP === 0 ? 196 : (curP === 4 ? 104 : 440); /* 카운터는 대사창, 전시는 자리 설명·보관함을 피해 위쪽 */
     v.navL = { ch: PNM[pL].split(''), aria: PNM[pL] + (pL === 2 ? '으로 이동' : '로 이동'), tap: function () { self.goPanel(pL); }, st: NAVB + 'border-left:0;border-radius:0 12px 12px 0;' + (navHide ? 'display:none' : '') };
     v.navR = { ch: PNM[pR].split(''), aria: PNM[pR] + (pR === 2 ? '으로 이동' : '로 이동'), tap: function () { self.goPanel(pR); }, st: NAVB + 'border-right:0;border-radius:12px 0 0 12px;' + (navHide ? 'display:none' : '') };
     v.leftS = []; v.rightS = []; v.sideLT = Math.abs(this.cd(3)) < 0.5 ? 560 : 300; /* 가마 화면은 온도계·가마 칸과 겹치니 바닥 쪽으로 */

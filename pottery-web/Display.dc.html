@@ -635,6 +635,7 @@ class Component extends DCLogic {
       var pt = ev.type === 'pointercancel' ? null : self.dragPt(ev.clientX, ev.clientY), over = pt && pt.over !== from ? pt.over : '';
       self.setState({ drag: null });
       var g = self.state.g, p = g.pieces[sid]; if (!p) { return; }
+      if (window.__pano && window.__dispDrop && from === 'store' && over !== 'sell' && over !== 'smash' && over !== 'store') { window.__dispDrop(sid, ev.clientX, ev.clientY); return; } /* 공방 화면 : 전시대 칸(조건 확인)으로 */
       if (over === 'shelf') {
         var n = 0; for (var k in g.pieces) { if (g.pieces[k].where === 'shelf') { n++; } }
         if (n >= 6) { self.say('진열대가 가득 찼어요 · 먼저 하나를 내려요'); return; }
@@ -758,7 +759,7 @@ class Component extends DCLogic {
     var cfQs = []; cfIds.forEach(function (pid) { var r0 = RQ[pid], pp0 = g.pieces[pid]; if (r0 && pp0) { cfQs.push(pp0.name + ' → 「' + r0.t + '」 준비 ' + r0.have + '/' + r0.n + (r0.rw ? ' · 보상 ' + r0.rw : '')); } });
     cfIds.forEach(function (pid) { var pp = g.pieces[pid]; if (!pp) { return; } cfSum += pp.value || 0; cfRows.push({ name: pp.name, grade: pp.grade, value: (pp.value || 0).toLocaleString(), badge: badgeOf(pp.grade, ';font-size:10px;padding:0 6px'), pot: self.potOf(pp, GC[pp.glaze] || '#F2EFE6') }); });
     return {
-      storeArea: 'position:absolute;left:14px;right:14px;top:494px;bottom:14px;box-sizing:border-box;padding:10px;border-radius:18px;display:flex;flex-direction:column;gap:8px;' + (D && D.from === 'shelf' ? (D.over === 'store' ? 'background:#FFF6D8;border:3px solid #E3B23C;box-shadow:0 0 0 3px #FFD66B,0 0 22px rgba(255,214,107,.9)' : 'background:rgba(255,244,222,.92);border:3px dashed #B8923F') : 'background:rgba(255,244,222,.92);border:3px solid #5B3A24'),
+      storeArea: 'position:absolute;left:14px;right:14px;' + (window.__pano ? 'top:518px;' : 'top:494px;') + 'bottom:14px;box-sizing:border-box;padding:10px;border-radius:18px;display:flex;flex-direction:column;gap:8px;' + (D && D.from === 'shelf' ? (D.over === 'store' ? 'background:#FFF6D8;border:3px solid #E3B23C;box-shadow:0 0 0 3px #FFD66B,0 0 22px rgba(255,214,107,.9)' : 'background:rgba(255,244,222,.92);border:3px dashed #B8923F') : 'background:rgba(255,244,222,.92);border:3px solid #5B3A24'),
       shelfArea: 'position:absolute;left:14px;right:14px;top:86px;height:322px;box-sizing:border-box;padding:52px 40px 0 38px;border-radius:18px;' + (D && D.from !== 'shelf' ? (D.over === 'shelf' ? 'box-shadow:0 0 0 4px #FFD66B,0 0 22px rgba(255,214,107,.9);background:rgba(255,231,168,.25)' : 'box-shadow:0 0 0 3px rgba(255,231,168,.6)') : ''),
       barNormal: !this.state.sellMode && !D, sellMode: !!this.state.sellMode && !D, dragOn: !!D,
       sellN: sellIds.length, sellSum: sellSum.toLocaleString(),
