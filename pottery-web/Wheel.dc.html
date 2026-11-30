@@ -116,7 +116,7 @@ body:has(.navdrop [role=dialog]) .navarrows{display:none}
 
       <sc-if value="{{grabOn}}" hint-placeholder-val="{{false}}">
         <rect x="0" y="{{grab.y1}}" width="300" height="{{grab.h}}" fill="#FFE7A8" opacity="{{grab.op}}" clip-path="url(#potClip)"></rect>
-        <line x1="10" x2="290" y1="{{grab.y}}" y2="{{grab.y}}" stroke="#FFE7A8" stroke-width="1.4" stroke-dasharray="3 5"></line>
+        <line x1="10" x2="290" y1="{{grab.lnY}}" y2="{{grab.lnY}}" stroke="#FFE7A8" stroke-width="1.4" stroke-dasharray="3 5"></line>
         <circle cx="{{grab.hx}}" cy="{{grab.y}}" r="13" fill="#FFF4DE" fill-opacity="0.55" stroke="#2B1A0F" stroke-width="2"></circle>
         <text x="150" y="{{grab.ly}}" text-anchor="middle" font-family="Jua, sans-serif" font-size="12" fill="#FFF4DE" stroke="#2B1A0F" stroke-width="0.6">{{grab.label}}</text>
       </sc-if>
@@ -834,7 +834,7 @@ class Component extends DCLogic {
       }
     } catch (e) {}
     var grabOn = !!s.grab && !!this.drag && shaping;
-    var grab = { y1: 0, h: 0, y: 0, hx: 0, ax: 0, ay: 0, arrow: '', label: '', ly: 0, op: 0.35 };
+    var grab = { y1: 0, h: 0, y: 0, lnY: 0, hx: 0, ax: 0, ay: 0, arrow: '', label: '', ly: 0, op: 0.35 };
     if (grabOn) {
       var REG = function (ci) { return ci < 3.5 ? '아랫부분' : (ci < 7.5 ? '몸통' : '입구'); };
       if (s.grab.mode === 'h' || s.grab.mode === 'w') {
@@ -845,7 +845,7 @@ class Component extends DCLogic {
         var outw = s.grab.dir === 'out';
         var pointRight = (s.grab.side === 'R') === outw;
         grab = {
-          y1: (gy - band).toFixed(1), h: (band * 2).toFixed(1), y: gy.toFixed(1), hx: hx.toFixed(1), op: 0.38,
+          y1: (gy - band).toFixed(1), h: (band * 2).toFixed(1), y: gy.toFixed(1), lnY: gy.toFixed(1), hx: hx.toFixed(1), op: 0.38,
           ax: (hx + (pointRight ? 24 : -24)).toFixed(1), ay: (gy + 7).toFixed(1),
           arrow: s.grab.mode === 'w' ? (s.grab.dir === 'up' ? '▲' : (s.grab.dir === 'down' ? '▼' : '')) : (s.grab.dir ? (pointRight ? '▶' : '◀') : ''),
           label: REG(s.grab.ci) + (s.grab.mode === 'w' ? (s.grab.dir === 'up' ? ' 쓸어올려 얇고 매끈하게' : (s.grab.dir === 'down' ? ' 쓸어내려 두껍고 매끈하게' : ' 벽 잡음')) : (s.grab.dir === 'out' ? ' 넓히는 중' : (s.grab.dir === 'in' ? ' 모으는 중' : ' 잡음'))) + ' · ' + s.t[Math.round(s.grab.ci)].toFixed(1) + 'mm' + (s.t[Math.round(s.grab.ci)] < lim + 1 ? ' 위험' : (s.t[Math.round(s.grab.ci)] >= tg.T[0] && s.t[Math.round(s.grab.ci)] <= tg.T[1] ? ' 적정' : '')),
@@ -854,7 +854,7 @@ class Component extends DCLogic {
       } else {
         var ty = base - s.H;
         grab = {
-          y1: 0, h: 330, y: (ty - 28).toFixed(1), hx: (150 + wob).toFixed(1), op: 0.14,
+          y1: 0, h: 330, y: (ty - 28).toFixed(1), lnY: ty.toFixed(1), hx: (150 + wob).toFixed(1), op: 0.14,
           ax: (150 + wob).toFixed(1), ay: (ty - 18).toFixed(1),
           arrow: s.grab.dir === 'up' ? '▲' : (s.grab.dir === 'down' ? '▼' : ''),
           label: s.grab.dir === 'down' ? '전체를 누르는 중' : '전체를 끌어올리는 중',
